@@ -52,3 +52,5 @@ Thumbs.db
 
 # SDD run state and briefs (local)
 .sdd/
+docs/experiments/*/scores.csv
+docs/experiments/*/quality.json
