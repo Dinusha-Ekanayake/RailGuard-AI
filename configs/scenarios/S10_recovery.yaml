@@ -1,0 +1,22 @@
+scenario_id: S10
+name: Recovery
+scenario_type: recovery
+description: >-
+  T1 closes on T2 and raises a separation warning, then brakes to T2's speed. The warning
+  resolves and stays in the event history.
+seed: 10
+duration_s: 160
+line:
+  n_sections: 20
+  section_length_m: 1000
+  default_speed_mps: 30
+trains:
+  - {train_id: T1, position_m: 5000, speed_mps: 25, direction: up, train_length_m: 200, authority_limit_m: 7600}
+  - {train_id: T2, position_m: 7900, speed_mps: 10, direction: up, train_length_m: 200, authority_limit_m: 15000}
+events:
+  - {kind: set_acceleration, at_s: 70, train_id: T1, acceleration_mps2: -0.5}
+  - {kind: set_authority, at_s: 80, train_id: T1, limit_m: 8500}
+  - {kind: set_speed, at_s: 100, train_id: T1, speed_mps: 10}
+expected:
+  rules: [SEPARATION_WARNING]
+  open_at_end: []

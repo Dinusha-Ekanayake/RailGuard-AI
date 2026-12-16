@@ -1,0 +1,16 @@
+scenario_id: S03
+name: Same-block conflict
+scenario_type: occupancy
+description: Two stationary trains are both placed in block B005 at the same time.
+seed: 3
+duration_s: 30
+line:
+  n_sections: 20
+  section_length_m: 1000
+  default_speed_mps: 30
+trains:
+  - {train_id: T1, position_m: 5500, speed_mps: 0, direction: up, train_length_m: 200, authority_limit_m: 8000}
+  - {train_id: T2, position_m: 5050, speed_mps: 0, direction: up, train_length_m: 200, authority_limit_m: 5050}
+expected:
+  rules: [OCC_CONFLICT]
+  open_at_end: [OCC_CONFLICT]

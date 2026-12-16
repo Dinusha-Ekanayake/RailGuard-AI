@@ -1,0 +1,9 @@
+# Rule-engine thresholds for the synthetic simulator (spec 005).
+# Illustrative simulation values only. They are not railway safety limits.
+reaction_time_s: 5.0          # reaction / system delay before braking starts
+braking_decel_mps2: 0.7       # assumed constant service-brake deceleration
+min_separation_margin_m: 200  # gap left after the follower's stopping distance
+ttc_warning_s: 120            # same-direction time-to-collision warning
+head_on_ttc_s: 180            # opposing-train time-to-collision warning
+overspeed_tolerance_mps: 0.5  # allowance above the permitted speed
+stale_after_s: 10             # heartbeat age after which telemetry is stale

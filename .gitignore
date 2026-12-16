@@ -49,3 +49,18 @@ Thumbs.db
 # Claude Code local state
 .claude/settings.local.json
 *.graphify-bak
+
+# SDD run state and briefs (local)
+.sdd/
+docs/experiments/*/scores.csv
+docs/experiments/*/quality.json
+
+# Local API database
+*.db
+*.db-journal
+
+# Next.js
+next-env.d.ts
+*.tsbuildinfo
+mlartifacts/
+mlflow.db

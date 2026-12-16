@@ -1,0 +1,5522 @@
+{
+ "/alerts": {
+  "items": [
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "detected_at_s": 61.0,
+     "message": "Simulated separation warning: T1 is 1785 m behind T2",
+     "rule_id": "SEPARATION_WARNING",
+     "run_id": 10,
+     "scenario_id": "S10",
+     "section_id": null,
+     "signal_id": null
+    },
+    "id": 24,
+    "resolved_at": null,
+    "severity": "high",
+    "source_id": "run10:S10-0001",
+    "source_type": "safety_rule",
+    "status": "open",
+    "title": "Simulated rule conflict: SEPARATION_WARNING (T1, T2)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "detected_at_s": 21.0,
+     "message": "Simulated head-on approach: T1 and T2 10740 m apart",
+     "rule_id": "HEAD_ON_CLOSING",
+     "run_id": 9,
+     "scenario_id": "S09",
+     "section_id": null,
+     "signal_id": null
+    },
+    "id": 23,
+    "resolved_at": null,
+    "severity": "critical",
+    "source_id": "run9:S09-0002",
+    "source_type": "safety_rule",
+    "status": "open",
+    "title": "Simulated rule conflict: HEAD_ON_CLOSING (T1, T2)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "detected_at_s": 0.0,
+     "message": "Conflicting simulated authorities for T1 and T2",
+     "rule_id": "AUTH_CONFLICT",
+     "run_id": 9,
+     "scenario_id": "S09",
+     "section_id": null,
+     "signal_id": null
+    },
+    "id": 22,
+    "resolved_at": null,
+    "severity": "high",
+    "source_id": "run9:S09-0001",
+    "source_type": "safety_rule",
+    "status": "open",
+    "title": "Simulated rule conflict: AUTH_CONFLICT (T1, T2)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "detected_at_s": 100.0,
+     "message": "Data-integrity conflict in block B004: train reported there but track circuit clear",
+     "rule_id": "OCC_MISMATCH",
+     "run_id": 8,
+     "scenario_id": "S08",
+     "section_id": "B004",
+     "signal_id": null
+    },
+    "id": 21,
+    "resolved_at": null,
+    "severity": "high",
+    "source_id": "run8:S08-0001",
+    "source_type": "safety_rule",
+    "status": "open",
+    "title": "Simulated rule conflict: OCC_MISMATCH (T1)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "detected_at_s": 40.0,
+     "message": "Train T1 telemetry is 11 s old; position uncertain",
+     "rule_id": "STALE_TELEMETRY",
+     "run_id": 7,
+     "scenario_id": "S07",
+     "section_id": null,
+     "signal_id": null
+    },
+    "id": 20,
+    "resolved_at": null,
+    "severity": "medium",
+    "source_id": "run7:S07-0001",
+    "source_type": "safety_rule",
+    "status": "open",
+    "title": "Simulated rule conflict: STALE_TELEMETRY (T1)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "detected_at_s": 80.0,
+     "message": "Train T1 at 25.0 m/s exceeds 15.0 m/s",
+     "rule_id": "OVERSPEED",
+     "run_id": 6,
+     "scenario_id": "S06",
+     "section_id": "B005",
+     "signal_id": null
+    },
+    "id": 19,
+    "resolved_at": null,
+    "severity": "medium",
+    "source_id": "run6:S06-0001",
+    "source_type": "safety_rule",
+    "status": "open",
+    "title": "Simulated rule conflict: OVERSPEED (T1)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "detected_at_s": 75.0,
+     "message": "Train T1 passed simulated signal SIG-U004 at stop",
+     "rule_id": "SIGNAL_PASS",
+     "run_id": 5,
+     "scenario_id": "S05",
+     "section_id": "B004",
+     "signal_id": "SIG-U004"
+    },
+    "id": 18,
+    "resolved_at": null,
+    "severity": "high",
+    "source_id": "run5:S05-0001",
+    "source_type": "safety_rule",
+    "status": "open",
+    "title": "Simulated rule conflict: SIGNAL_PASS (T1)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "detected_at_s": 67.0,
+     "message": "Train T1 is 5 m beyond its simulated authority",
+     "rule_id": "AUTH_OVERRUN",
+     "run_id": 4,
+     "scenario_id": "S04",
+     "section_id": null,
+     "signal_id": null
+    },
+    "id": 17,
+    "resolved_at": null,
+    "severity": "high",
+    "source_id": "run4:S04-0001",
+    "source_type": "safety_rule",
+    "status": "open",
+    "title": "Simulated rule conflict: AUTH_OVERRUN (T1)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "detected_at_s": 0.0,
+     "message": "Simulated occupancy conflict: T1, T2 in block B005",
+     "rule_id": "OCC_CONFLICT",
+     "run_id": 3,
+     "scenario_id": "S03",
+     "section_id": "B005",
+     "signal_id": null
+    },
+    "id": 16,
+    "resolved_at": null,
+    "severity": "critical",
+    "source_id": "run3:S03-0001",
+    "source_type": "safety_rule",
+    "status": "open",
+    "title": "Simulated rule conflict: OCC_CONFLICT (T1, T2)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "detected_at_s": 101.0,
+     "message": "Simulated separation warning: T1 is 1785 m behind T2",
+     "rule_id": "SEPARATION_WARNING",
+     "run_id": 2,
+     "scenario_id": "S02",
+     "section_id": null,
+     "signal_id": null
+    },
+    "id": 15,
+    "resolved_at": null,
+    "severity": "high",
+    "source_id": "run2:S02-0001",
+    "source_type": "safety_rule",
+    "status": "open",
+    "title": "Simulated rule conflict: SEPARATION_WARNING (T1, T2)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "lat": 7.038810373146201,
+     "lon": 79.93703975709614,
+     "note": "unlabelled data; not an inspected defect",
+     "score": 5.276489,
+     "threshold": 3.5,
+     "track_anomaly_id": 8
+    },
+    "id": 10,
+    "resolved_at": null,
+    "severity": "medium",
+    "source_id": "track:8",
+    "source_type": "track_anomaly",
+    "status": "open",
+    "title": "Track vibration anomaly detected, chainage 15,408 m (location confidence medium)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "lat": 6.989057352075265,
+     "lon": 79.90942683040177,
+     "note": "unlabelled data; not an inspected defect",
+     "score": 4.147652,
+     "threshold": 3.5,
+     "track_anomaly_id": 3
+    },
+    "id": 5,
+    "resolved_at": null,
+    "severity": "medium",
+    "source_id": "track:3",
+    "source_type": "track_anomaly",
+    "status": "open",
+    "title": "Track vibration anomaly detected, chainage 9,885 m (location confidence medium)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "equipment_id": 1,
+     "prediction_id": 1,
+     "score": 6.047321,
+     "score_to_threshold": 1.512,
+     "threshold": 4.0,
+     "window_end": "2026-01-11T10:00:00",
+     "window_start": "2026-01-11T03:00:00"
+    },
+    "id": 1,
+    "resolved_at": null,
+    "severity": "medium",
+    "source_id": "prediction:1",
+    "source_type": "equipment_anomaly",
+    "status": "open",
+    "title": "Anomaly detected on DEMO-APU-01 (demo/robust_z)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "lat": 6.94048415395109,
+     "lon": 79.88246870544286,
+     "note": "unlabelled data; not an inspected defect",
+     "score": 6.047068,
+     "threshold": 3.5,
+     "track_anomaly_id": 5
+    },
+    "id": 7,
+    "resolved_at": null,
+    "severity": "medium",
+    "source_id": "track:5",
+    "source_type": "track_anomaly",
+    "status": "open",
+    "title": "Track vibration anomaly detected, chainage 4,494 m (location confidence high)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "lat": 7.227126102024173,
+     "lon": 80.04155498662341,
+     "note": "unlabelled data; not an inspected defect",
+     "score": 8.248893,
+     "threshold": 3.5,
+     "track_anomaly_id": 4
+    },
+    "id": 6,
+    "resolved_at": null,
+    "severity": "high",
+    "source_id": "track:4",
+    "source_type": "track_anomaly",
+    "status": "open",
+    "title": "Track vibration anomaly detected, chainage 36,311 m (location confidence high)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "lat": 7.118335011141575,
+     "lon": 79.98117593118357,
+     "note": "unlabelled data; not an inspected defect",
+     "score": 8.031623,
+     "threshold": 3.5,
+     "track_anomaly_id": 1
+    },
+    "id": 3,
+    "resolved_at": null,
+    "severity": "high",
+    "source_id": "track:1",
+    "source_type": "track_anomaly",
+    "status": "open",
+    "title": "Track vibration anomaly detected, chainage 24,235 m (location confidence medium)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "equipment_id": 2,
+     "prediction_id": 2,
+     "score": 6.806637,
+     "score_to_threshold": 1.702,
+     "threshold": 4.0,
+     "window_end": "2026-01-10T21:00:00",
+     "window_start": "2026-01-10T17:00:00"
+    },
+    "id": 2,
+    "resolved_at": null,
+    "severity": "medium",
+    "source_id": "prediction:2",
+    "source_type": "equipment_anomaly",
+    "status": "open",
+    "title": "Anomaly detected on DEMO-APU-02 (demo/robust_z)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "lat": 7.029812108463562,
+     "lon": 79.93204572019728,
+     "note": "unlabelled data; not an inspected defect",
+     "score": 4.82289,
+     "threshold": 3.5,
+     "track_anomaly_id": 11
+    },
+    "id": 13,
+    "resolved_at": null,
+    "severity": "medium",
+    "source_id": "track:11",
+    "source_type": "track_anomaly",
+    "status": "open",
+    "title": "Track vibration anomaly detected, chainage 14,409 m (location confidence low)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "lat": 7.083166639518309,
+     "lon": 79.96165748493266,
+     "note": "unlabelled data; not an inspected defect",
+     "score": 6.252644,
+     "threshold": 3.5,
+     "track_anomaly_id": 7
+    },
+    "id": 9,
+    "resolved_at": null,
+    "severity": "medium",
+    "source_id": "track:7",
+    "source_type": "track_anomaly",
+    "status": "open",
+    "title": "Track vibration anomaly detected, chainage 20,331 m (location confidence low)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "lat": 6.923282327618159,
+     "lon": 79.87292169182808,
+     "note": "unlabelled data; not an inspected defect",
+     "score": 4.979413,
+     "threshold": 3.5,
+     "track_anomaly_id": 6
+    },
+    "id": 8,
+    "resolved_at": null,
+    "severity": "medium",
+    "source_id": "track:6",
+    "source_type": "track_anomaly",
+    "status": "open",
+    "title": "Track vibration anomaly detected, chainage 2,584 m (location confidence high)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "lat": 7.233226253408956,
+     "lon": 80.04494057064197,
+     "note": "unlabelled data; not an inspected defect",
+     "score": 6.231708,
+     "threshold": 3.5,
+     "track_anomaly_id": 9
+    },
+    "id": 11,
+    "resolved_at": null,
+    "severity": "medium",
+    "source_id": "track:9",
+    "source_type": "track_anomaly",
+    "status": "open",
+    "title": "Track vibration anomaly detected, chainage 36,988 m (location confidence high)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "lat": 7.016479402072854,
+     "lon": 79.92464606815044,
+     "note": "unlabelled data; not an inspected defect",
+     "score": 7.618751,
+     "threshold": 3.5,
+     "track_anomaly_id": 10
+    },
+    "id": 12,
+    "resolved_at": null,
+    "severity": "high",
+    "source_id": "track:10",
+    "source_type": "track_anomaly",
+    "status": "open",
+    "title": "Track vibration anomaly detected, chainage 12,929 m (location confidence low)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "lat": null,
+     "lon": null,
+     "note": "unlabelled data; not an inspected defect",
+     "score": 5.821621,
+     "threshold": 3.5,
+     "track_anomaly_id": 2
+    },
+    "id": 4,
+    "resolved_at": null,
+    "severity": "medium",
+    "source_id": "track:2",
+    "source_type": "track_anomaly",
+    "status": "open",
+    "title": "Track vibration anomaly detected, location unknown (location confidence none)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "lat": null,
+     "lon": null,
+     "note": "unlabelled data; not an inspected defect",
+     "score": 6.877172,
+     "threshold": 3.5,
+     "track_anomaly_id": 12
+    },
+    "id": 14,
+    "resolved_at": null,
+    "severity": "medium",
+    "source_id": "track:12",
+    "source_type": "track_anomaly",
+    "status": "open",
+    "title": "Track vibration anomaly detected, location unknown (location confidence none)"
+   }
+  ],
+  "limit": 25,
+  "offset": 0,
+  "total": 24
+ },
+ "/datasets": [
+  {
+   "checksum": null,
+   "data_label": "synthetic",
+   "id": 1,
+   "licence": null,
+   "name": "Demo generator",
+   "notes": "Synthetic demo data, seed 3. Not derived from any real dataset.",
+   "source_uri": "railguard.api.services.ingest.seed_demo",
+   "version": null
+  },
+  {
+   "checksum": null,
+   "data_label": "synthetic",
+   "id": 2,
+   "licence": "MIT",
+   "name": "Synthetic simulator",
+   "notes": "Synthetic scenarios S01-S10; not operational evidence.",
+   "source_uri": "configs/scenarios",
+   "version": null
+  }
+ ],
+ "/equipment": [
+  {
+   "anomaly_count": 1,
+   "code": "DEMO-APU-01",
+   "data_label": "synthetic",
+   "dataset_name": "Demo generator",
+   "description": "Synthetic unit for exploring the dashboard.",
+   "id": 1,
+   "latest_anomaly_at": "2026-01-11T10:00:00",
+   "name": "Demo compressor 1",
+   "reading_end": "2026-01-18T23:30:00",
+   "reading_start": "2026-01-05T00:00:00",
+   "signals": [
+    "Motor_current",
+    "Oil_temperature",
+    "TP2"
+   ],
+   "type": "air_compressor"
+  },
+  {
+   "anomaly_count": 1,
+   "code": "DEMO-APU-02",
+   "data_label": "synthetic",
+   "dataset_name": "Demo generator",
+   "description": "Synthetic unit for exploring the dashboard.",
+   "id": 2,
+   "latest_anomaly_at": "2026-01-10T21:00:00",
+   "name": "Demo compressor 2",
+   "reading_end": "2026-01-18T23:30:00",
+   "reading_start": "2026-01-05T00:00:00",
+   "signals": [
+    "Motor_current",
+    "Oil_temperature",
+    "TP2"
+   ],
+   "type": "air_compressor"
+  },
+  {
+   "anomaly_count": 0,
+   "code": "DEMO-APU-03",
+   "data_label": "synthetic",
+   "dataset_name": "Demo generator",
+   "description": "Synthetic unit for exploring the dashboard.",
+   "id": 3,
+   "latest_anomaly_at": null,
+   "name": "Demo compressor 3",
+   "reading_end": "2026-01-18T23:30:00",
+   "reading_start": "2026-01-05T00:00:00",
+   "signals": [
+    "Motor_current",
+    "Oil_temperature",
+    "TP2"
+   ],
+   "type": "air_compressor"
+  }
+ ],
+ "/equipment/1": {
+  "anomaly_count": 1,
+  "code": "DEMO-APU-01",
+  "data_label": "synthetic",
+  "dataset_name": "Demo generator",
+  "description": "Synthetic unit for exploring the dashboard.",
+  "id": 1,
+  "latest_anomaly_at": "2026-01-11T10:00:00",
+  "name": "Demo compressor 1",
+  "reading_end": "2026-01-18T23:30:00",
+  "reading_start": "2026-01-05T00:00:00",
+  "signals": [
+   "Motor_current",
+   "Oil_temperature",
+   "TP2"
+  ],
+  "type": "air_compressor"
+ },
+ "/equipment/1/anomalies": [
+  {
+   "data_label": "synthetic",
+   "entity_id": 1,
+   "entity_type": "equipment",
+   "explanation_json": {
+    "demo": true,
+    "top_signal": "Oil_temperature"
+   },
+   "id": 1,
+   "label": "anomaly detected",
+   "model_name": "demo/robust_z",
+   "model_version_id": 1,
+   "score": 6.047321292580806,
+   "threshold": 4.0,
+   "timestamp_end": "2026-01-11T10:00:00",
+   "timestamp_start": "2026-01-11T03:00:00"
+  }
+ ],
+ "/equipment/1/readings": {
+  "equipment_id": 1,
+  "points": [
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T00:00:00",
+    "value": 4.484937720204769
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T00:30:00",
+    "value": 4.589739179315699
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T01:00:00",
+    "value": 4.71754747301933
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T01:30:00",
+    "value": 4.597554591461341
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T02:00:00",
+    "value": 4.61080363320297
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T02:30:00",
+    "value": 4.687548844653523
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T03:00:00",
+    "value": 4.576305324459968
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T03:30:00",
+    "value": 4.666522595290123
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T04:00:00",
+    "value": 4.7623448811260065
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T04:30:00",
+    "value": 4.737829214399775
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T05:00:00",
+    "value": 4.525135448764411
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T05:30:00",
+    "value": 4.610707999075424
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T06:00:00",
+    "value": 4.312566031723854
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T06:30:00",
+    "value": 4.71246123645835
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T07:00:00",
+    "value": 4.468507661423397
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T07:30:00",
+    "value": 4.534176681060795
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T08:00:00",
+    "value": 4.278346815725138
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T08:30:00",
+    "value": 4.371242346775834
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T09:00:00",
+    "value": 4.388323204520634
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T09:30:00",
+    "value": 4.404118107317499
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T10:00:00",
+    "value": 3.987261674616359
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T10:30:00",
+    "value": 4.252424477709732
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T11:00:00",
+    "value": 4.037209548641432
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T11:30:00",
+    "value": 3.883847447633547
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T12:00:00",
+    "value": 4.013219672160491
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T12:30:00",
+    "value": 3.8436376535401493
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T13:00:00",
+    "value": 3.7946892450989567
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T13:30:00",
+    "value": 3.6910965456352214
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T14:00:00",
+    "value": 3.794439480299834
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T14:30:00",
+    "value": 3.738301998561529
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T15:00:00",
+    "value": 3.6865350804189423
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T15:30:00",
+    "value": 3.557411823956549
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T16:00:00",
+    "value": 3.620549443314097
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T16:30:00",
+    "value": 3.762811063248506
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T17:00:00",
+    "value": 3.907858096636037
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T17:30:00",
+    "value": 3.7339822134727068
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T18:00:00",
+    "value": 3.979718802818802
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T18:30:00",
+    "value": 3.8032355850261226
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T19:00:00",
+    "value": 3.685177332921567
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T19:30:00",
+    "value": 3.9931134241055966
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T20:00:00",
+    "value": 3.808560631693906
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T20:30:00",
+    "value": 4.072711126148385
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T21:00:00",
+    "value": 4.235122099831455
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T21:30:00",
+    "value": 4.092800637202791
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T22:00:00",
+    "value": 4.1910719697700065
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T22:30:00",
+    "value": 4.639400609616148
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T23:00:00",
+    "value": 4.3693471693218635
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-05T23:30:00",
+    "value": 4.4347328535193595
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T00:00:00",
+    "value": 4.570439190487773
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T00:30:00",
+    "value": 4.492528183941751
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T01:00:00",
+    "value": 4.542581265895712
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T01:30:00",
+    "value": 4.655356006087289
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T02:00:00",
+    "value": 4.275339710445126
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T02:30:00",
+    "value": 4.8740059134479194
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T03:00:00",
+    "value": 4.522091380428138
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T03:30:00",
+    "value": 4.5323054157415115
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T04:00:00",
+    "value": 4.77797545373158
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T04:30:00",
+    "value": 4.696042772242838
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T05:00:00",
+    "value": 4.491049900879721
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T05:30:00",
+    "value": 4.688160418139725
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T06:00:00",
+    "value": 4.455835621139431
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T06:30:00",
+    "value": 4.48520027070651
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T07:00:00",
+    "value": 4.32054312794759
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T07:30:00",
+    "value": 4.372045817747027
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T08:00:00",
+    "value": 4.500525389861343
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T08:30:00",
+    "value": 4.400372094024123
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T09:00:00",
+    "value": 4.366031492780757
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T09:30:00",
+    "value": 4.393455113020135
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T10:00:00",
+    "value": 4.183633939183232
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T10:30:00",
+    "value": 4.02600359608204
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T11:00:00",
+    "value": 4.0189945540660235
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T11:30:00",
+    "value": 4.246065233733496
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T12:00:00",
+    "value": 3.946051693685556
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T12:30:00",
+    "value": 3.935005640046635
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T13:00:00",
+    "value": 3.8242300954094866
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T13:30:00",
+    "value": 3.832945148124359
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T14:00:00",
+    "value": 3.8252687450913805
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T14:30:00",
+    "value": 3.7312490940349674
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T15:00:00",
+    "value": 3.6892871958519375
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T15:30:00",
+    "value": 3.5836381824991492
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T16:00:00",
+    "value": 3.5706621983039786
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T16:30:00",
+    "value": 3.7634787165700776
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T17:00:00",
+    "value": 3.8282782134261852
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T17:30:00",
+    "value": 3.876348331881588
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T18:00:00",
+    "value": 3.77600640534548
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T18:30:00",
+    "value": 3.681566776249004
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T19:00:00",
+    "value": 3.94321097385507
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T19:30:00",
+    "value": 3.9908455442605137
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T20:00:00",
+    "value": 3.7286487632695686
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T20:30:00",
+    "value": 4.132827862109073
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T21:00:00",
+    "value": 4.162089121848401
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T21:30:00",
+    "value": 4.3886460523315876
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T22:00:00",
+    "value": 4.0358923158181685
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T22:30:00",
+    "value": 4.0782136972928615
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T23:00:00",
+    "value": 4.451465183565902
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-06T23:30:00",
+    "value": 4.126712497936582
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T00:00:00",
+    "value": 4.344372408062474
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T00:30:00",
+    "value": 4.344235131268408
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T01:00:00",
+    "value": 4.404644156686777
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T01:30:00",
+    "value": 4.313382644027307
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T02:00:00",
+    "value": 4.598655690790893
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T02:30:00",
+    "value": 4.808242144688636
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T03:00:00",
+    "value": 4.748589922226174
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T03:30:00",
+    "value": 4.7610674676140246
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T04:00:00",
+    "value": 4.644348071825108
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T04:30:00",
+    "value": 4.909009480324708
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T05:00:00",
+    "value": 4.757979868244141
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T05:30:00",
+    "value": 4.814387536771799
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T06:00:00",
+    "value": 4.395701082235022
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T06:30:00",
+    "value": 4.642077147043133
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T07:00:00",
+    "value": 4.375791273032
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T07:30:00",
+    "value": 4.5492514522341105
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T08:00:00",
+    "value": 4.471933323131818
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T08:30:00",
+    "value": 4.214802606814665
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T09:00:00",
+    "value": 4.347584382039216
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T09:30:00",
+    "value": 4.430525794428586
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T10:00:00",
+    "value": 4.2667626952737905
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T10:30:00",
+    "value": 4.215121363968029
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T11:00:00",
+    "value": 3.9339174009812456
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T11:30:00",
+    "value": 3.8998313621351537
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T12:00:00",
+    "value": 3.77696480950515
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T12:30:00",
+    "value": 3.9091981974460124
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T13:00:00",
+    "value": 4.0187435593401535
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T13:30:00",
+    "value": 3.863712945818603
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T14:00:00",
+    "value": 3.762881841365375
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T14:30:00",
+    "value": 3.5678385425396932
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T15:00:00",
+    "value": 3.7814655564345157
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T15:30:00",
+    "value": 3.66771839614479
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T16:00:00",
+    "value": 3.4154067082925934
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T16:30:00",
+    "value": 3.4470113500597805
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T17:00:00",
+    "value": 3.668307145048998
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T17:30:00",
+    "value": 3.607287255516391
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T18:00:00",
+    "value": 4.017574899828253
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T18:30:00",
+    "value": 3.8131808008202914
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T19:00:00",
+    "value": 3.696748284793511
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T19:30:00",
+    "value": 3.8287536884844307
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T20:00:00",
+    "value": 4.194532617269523
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T20:30:00",
+    "value": 3.8741090072383186
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T21:00:00",
+    "value": 4.193064796130167
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T21:30:00",
+    "value": 4.20778671035905
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T22:00:00",
+    "value": 4.427064572601628
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T22:30:00",
+    "value": 4.352252099166554
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T23:00:00",
+    "value": 4.2768403547915055
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-07T23:30:00",
+    "value": 4.477331808902593
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T00:00:00",
+    "value": 4.466821428112922
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T00:30:00",
+    "value": 4.656265059292075
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T01:00:00",
+    "value": 4.5501393597595765
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T01:30:00",
+    "value": 4.897331023237302
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T02:00:00",
+    "value": 4.622369212766314
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T02:30:00",
+    "value": 4.731379551649049
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T03:00:00",
+    "value": 4.587887840483497
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T03:30:00",
+    "value": 4.716680687407615
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T04:00:00",
+    "value": 4.705384043546819
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T04:30:00",
+    "value": 4.721597280118297
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T05:00:00",
+    "value": 4.817088415902926
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T05:30:00",
+    "value": 4.580508800560997
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T06:00:00",
+    "value": 4.504601556983794
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T06:30:00",
+    "value": 4.759469967364164
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T07:00:00",
+    "value": 4.507499249832535
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T07:30:00",
+    "value": 4.400560173142797
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T08:00:00",
+    "value": 4.61790179986194
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T08:30:00",
+    "value": 4.502725700538537
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T09:00:00",
+    "value": 3.9296385907754705
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T09:30:00",
+    "value": 4.20376393831034
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T10:00:00",
+    "value": 4.312170553166871
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T10:30:00",
+    "value": 4.254420658393022
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T11:00:00",
+    "value": 3.989395812442591
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T11:30:00",
+    "value": 4.2378814531119176
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T12:00:00",
+    "value": 3.828046589024706
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T12:30:00",
+    "value": 3.858077205109946
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T13:00:00",
+    "value": 3.863278081880754
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T13:30:00",
+    "value": 3.8010575431617593
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T14:00:00",
+    "value": 3.8867548637515195
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T14:30:00",
+    "value": 3.8907618829111152
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T15:00:00",
+    "value": 3.711739105825435
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T15:30:00",
+    "value": 3.9153210971664727
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T16:00:00",
+    "value": 3.601155869320109
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T16:30:00",
+    "value": 3.676863382456242
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T17:00:00",
+    "value": 3.979211790778514
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T17:30:00",
+    "value": 3.7590872061655523
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T18:00:00",
+    "value": 3.9337293064256067
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T18:30:00",
+    "value": 3.747364040707922
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T19:00:00",
+    "value": 3.8160246067225856
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T19:30:00",
+    "value": 3.8896951271061178
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T20:00:00",
+    "value": 3.9861007734903535
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T20:30:00",
+    "value": 3.9691912932999087
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T21:00:00",
+    "value": 4.084502747419414
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T21:30:00",
+    "value": 4.246347574552505
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T22:00:00",
+    "value": 4.391714713162296
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T22:30:00",
+    "value": 4.2933494450050675
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T23:00:00",
+    "value": 4.437939370114161
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-08T23:30:00",
+    "value": 4.538902407694548
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T00:00:00",
+    "value": 4.300432851150647
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T00:30:00",
+    "value": 4.280242671765061
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T01:00:00",
+    "value": 4.804776535652891
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T01:30:00",
+    "value": 4.802893781607901
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T02:00:00",
+    "value": 4.650155880835439
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T02:30:00",
+    "value": 4.722084634787969
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T03:00:00",
+    "value": 4.54923255989821
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T03:30:00",
+    "value": 4.495213865559416
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T04:00:00",
+    "value": 4.752085537294875
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T04:30:00",
+    "value": 4.477916834341509
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T05:00:00",
+    "value": 4.822285288798167
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T05:30:00",
+    "value": 4.5625338989938085
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T06:00:00",
+    "value": 4.677585976005854
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T06:30:00",
+    "value": 4.8857951477837345
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T07:00:00",
+    "value": 4.834914284625993
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T07:30:00",
+    "value": 4.462777442030659
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T08:00:00",
+    "value": 4.6077418596690265
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T08:30:00",
+    "value": 4.23542947199473
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T09:00:00",
+    "value": 4.239611093859974
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T09:30:00",
+    "value": 4.317936537627875
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T10:00:00",
+    "value": 4.404326517980758
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T10:30:00",
+    "value": 4.046332560225988
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T11:00:00",
+    "value": 4.148907586943037
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T11:30:00",
+    "value": 4.021549545422996
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T12:00:00",
+    "value": 3.759470045190809
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T12:30:00",
+    "value": 3.874152149055305
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T13:00:00",
+    "value": 4.069502765646391
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T13:30:00",
+    "value": 3.7893676703851638
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T14:00:00",
+    "value": 3.842561220530351
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T14:30:00",
+    "value": 3.8632614731091466
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T15:00:00",
+    "value": 3.609310025680081
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T15:30:00",
+    "value": 3.8913670915365506
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T16:00:00",
+    "value": 3.928679058337217
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T16:30:00",
+    "value": 3.9479516723206096
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T17:00:00",
+    "value": 3.919147938099842
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T17:30:00",
+    "value": 3.675354660712758
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T18:00:00",
+    "value": 3.686983450758118
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T18:30:00",
+    "value": 3.694209920847254
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T19:00:00",
+    "value": 3.7197738573572465
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T19:30:00",
+    "value": 3.7862046441854322
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T20:00:00",
+    "value": 4.10817583384393
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T20:30:00",
+    "value": 4.237545782137928
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T21:00:00",
+    "value": 3.985324890877995
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T21:30:00",
+    "value": 4.266556514170255
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T22:00:00",
+    "value": 4.021405791952083
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T22:30:00",
+    "value": 4.226910916754751
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T23:00:00",
+    "value": 4.190623053855157
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-09T23:30:00",
+    "value": 4.157546968897022
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T00:00:00",
+    "value": 4.467244918757657
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T00:30:00",
+    "value": 4.524601786331275
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T01:00:00",
+    "value": 4.500390846813643
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T01:30:00",
+    "value": 4.525360646090055
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T02:00:00",
+    "value": 4.491586355594661
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T02:30:00",
+    "value": 4.647182482468042
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T03:00:00",
+    "value": 4.597178924891682
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T03:30:00",
+    "value": 4.73476672292097
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T04:00:00",
+    "value": 4.5215586343429175
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T04:30:00",
+    "value": 4.730670527078054
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T05:00:00",
+    "value": 4.7594295042021
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T05:30:00",
+    "value": 4.846965642692113
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T06:00:00",
+    "value": 4.7883744228086496
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T06:30:00",
+    "value": 4.62242250869471
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T07:00:00",
+    "value": 4.44773463434983
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T07:30:00",
+    "value": 4.226049581053725
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T08:00:00",
+    "value": 4.444076849063536
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T08:30:00",
+    "value": 4.597713863254199
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T09:00:00",
+    "value": 4.572127734319464
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T09:30:00",
+    "value": 3.878646651849316
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T10:00:00",
+    "value": 4.080632864064065
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T10:30:00",
+    "value": 4.076225086948064
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T11:00:00",
+    "value": 3.9087908731297127
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T11:30:00",
+    "value": 4.031025935084614
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T12:00:00",
+    "value": 3.950625438971578
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T12:30:00",
+    "value": 3.8134957146557777
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T13:00:00",
+    "value": 3.8370339807025386
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T13:30:00",
+    "value": 3.5613981557173724
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T14:00:00",
+    "value": 3.6188319692544444
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T14:30:00",
+    "value": 3.602081141447259
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T15:00:00",
+    "value": 3.8506369658138278
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T15:30:00",
+    "value": 3.460505841480413
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T16:00:00",
+    "value": 3.6690849741754796
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T16:30:00",
+    "value": 3.822826312027153
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T17:00:00",
+    "value": 3.711781045092061
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T17:30:00",
+    "value": 3.86341740005694
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T18:00:00",
+    "value": 3.6737484528093938
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T18:30:00",
+    "value": 3.8739793755770005
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T19:00:00",
+    "value": 3.9880805969708617
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T19:30:00",
+    "value": 4.237065883507437
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T20:00:00",
+    "value": 4.066400641109258
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T20:30:00",
+    "value": 4.230541919503159
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T21:00:00",
+    "value": 4.0805521715546655
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T21:30:00",
+    "value": 4.1580219369822125
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T22:00:00",
+    "value": 4.443884988472255
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T22:30:00",
+    "value": 4.361408416780821
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T23:00:00",
+    "value": 4.550713525275352
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-10T23:30:00",
+    "value": 4.506156433786511
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-11T00:00:00",
+    "value": 4.7761946671948285
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-11T00:30:00",
+    "value": 4.869340716258699
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-11T01:00:00",
+    "value": 4.4353761930001
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-11T01:30:00",
+    "value": 4.882043824611754
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-11T02:00:00",
+    "value": 4.70411797589337
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-11T02:30:00",
+    "value": 4.738726587200608
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-11T03:00:00",
+    "value": 4.670160952665257
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-11T03:30:00",
+    "value": 4.807209214683413
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-11T04:00:00",
+    "value": 4.536193390889251
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-11T04:30:00",
+    "value": 4.588781581747289
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-11T05:00:00",
+    "value": 4.569590800126022
+   },
+   {
+    "quality_flag": "ok",
+    "timestamp": "2026-01-11T05:30:00",
+    "value": 4.705886168204611
+   }
+  ],
+  "signal_name": "Motor_current",
+  "truncated": true,
+  "unit": "A"
+ },
+ "/health": {
+  "database": "ok",
+  "notice": "Research prototype. Not a railway control, signalling or safety system.",
+  "status": "ok",
+  "version": "1.0.0"
+ },
+ "/incidents/summary": {
+  "accidents": 400,
+  "by_cause_group": [
+   {
+    "count": 120,
+    "key": "Track, roadbed and structures"
+   },
+   {
+    "count": 116,
+    "key": "Human factors"
+   },
+   {
+    "count": 57,
+    "key": "Miscellaneous"
+   },
+   {
+    "count": 55,
+    "key": "Signal and communication"
+   },
+   {
+    "count": 52,
+    "key": "Mechanical and electrical"
+   }
+  ],
+  "by_state_top": [
+   {
+    "count": 69,
+    "key": "PA"
+   },
+   {
+    "count": 68,
+    "key": "GA"
+   },
+   {
+    "count": 60,
+    "key": "NE"
+   },
+   {
+    "count": 54,
+    "key": "OH"
+   },
+   {
+    "count": 53,
+    "key": "CA"
+   },
+   {
+    "count": 51,
+    "key": "IL"
+   },
+   {
+    "count": 45,
+    "key": "TX"
+   }
+  ],
+  "by_type": [
+   {
+    "count": 249,
+    "key": "Derailment"
+   },
+   {
+    "count": 86,
+    "key": "Highway-rail crossing"
+   },
+   {
+    "count": 25,
+    "key": "Side collision"
+   },
+   {
+    "count": 24,
+    "key": "Other impacts"
+   },
+   {
+    "count": 16,
+    "key": "Rear end collision"
+   }
+  ],
+  "by_year": [
+   {
+    "count": 39,
+    "key": "2015"
+   },
+   {
+    "count": 34,
+    "key": "2016"
+   },
+   {
+    "count": 28,
+    "key": "2017"
+   },
+   {
+    "count": 40,
+    "key": "2018"
+   },
+   {
+    "count": 40,
+    "key": "2019"
+   },
+   {
+    "count": 29,
+    "key": "2020"
+   },
+   {
+    "count": 38,
+    "key": "2021"
+   },
+   {
+    "count": 42,
+    "key": "2022"
+   },
+   {
+    "count": 30,
+    "key": "2023"
+   },
+   {
+    "count": 35,
+    "key": "2024"
+   },
+   {
+    "count": 45,
+    "key": "2025"
+   }
+  ],
+  "caveats": [
+   "Only accidents above the FRA monetary reporting threshold are in Form 54, and the threshold rises most years, so counts across years are not like for like.",
+   "There is no exposure denominator (train-miles), so these are counts, not risk rates.",
+   "Damage is in nominal dollars as reported, not adjusted for inflation.",
+   "Damage, casualties and cause are only known after the event and must never be used as model inputs for prediction.",
+   "The latest year may be incomplete because reports are filed after the event.",
+   "US mainline data: context only, not evidence about any other network."
+  ],
+  "damage_usd_nominal_total": 74397247.98991399,
+  "data_labels": [
+   "synthetic"
+  ],
+  "injured_total": 72.0,
+  "killed_total": 11.0,
+  "reports": 400,
+  "year_max": 2025,
+  "year_min": 2015
+ },
+ "/models": [
+  {
+   "artifact_uri": null,
+   "created_at": "2026-01-01T00:00:00",
+   "data_label": "synthetic",
+   "id": 1,
+   "limitations": "Synthetic demo model; its scores mean nothing about real equipment.",
+   "metrics_json": {
+    "threshold": 4.0
+   },
+   "model_name": "demo/robust_z",
+   "predictions": 2,
+   "status": "demo",
+   "task": "Demo anomaly score on synthetic signals",
+   "version": "demo"
+  },
+  {
+   "artifact_uri": null,
+   "created_at": "2026-01-01T00:00:00",
+   "data_label": "synthetic",
+   "id": 2,
+   "limitations": "Synthetic demo model.",
+   "metrics_json": {
+    "threshold": 3.5
+   },
+   "model_name": "demo/track_robust_z",
+   "predictions": 12,
+   "status": "demo",
+   "task": "Demo track anomaly score on synthetic positions",
+   "version": "demo"
+  }
+ ],
+ "/overview": {
+  "data_labels": {
+   "alerts": [
+    "synthetic"
+   ],
+   "equipment": [
+    "synthetic"
+   ],
+   "historical_incidents": [
+    "synthetic"
+   ],
+   "simulation_runs": [
+    "synthetic"
+   ],
+   "track_anomalies": [
+    "synthetic"
+   ]
+  },
+  "equipment": 3,
+  "equipment_anomalies": 2,
+  "historical_incidents": 400,
+  "latest_alerts": [
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "detected_at_s": 61.0,
+     "message": "Simulated separation warning: T1 is 1785 m behind T2",
+     "rule_id": "SEPARATION_WARNING",
+     "run_id": 10,
+     "scenario_id": "S10",
+     "section_id": null,
+     "signal_id": null
+    },
+    "id": 24,
+    "resolved_at": null,
+    "severity": "high",
+    "source_id": "run10:S10-0001",
+    "source_type": "safety_rule",
+    "status": "open",
+    "title": "Simulated rule conflict: SEPARATION_WARNING (T1, T2)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "detected_at_s": 21.0,
+     "message": "Simulated head-on approach: T1 and T2 10740 m apart",
+     "rule_id": "HEAD_ON_CLOSING",
+     "run_id": 9,
+     "scenario_id": "S09",
+     "section_id": null,
+     "signal_id": null
+    },
+    "id": 23,
+    "resolved_at": null,
+    "severity": "critical",
+    "source_id": "run9:S09-0002",
+    "source_type": "safety_rule",
+    "status": "open",
+    "title": "Simulated rule conflict: HEAD_ON_CLOSING (T1, T2)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "detected_at_s": 0.0,
+     "message": "Conflicting simulated authorities for T1 and T2",
+     "rule_id": "AUTH_CONFLICT",
+     "run_id": 9,
+     "scenario_id": "S09",
+     "section_id": null,
+     "signal_id": null
+    },
+    "id": 22,
+    "resolved_at": null,
+    "severity": "high",
+    "source_id": "run9:S09-0001",
+    "source_type": "safety_rule",
+    "status": "open",
+    "title": "Simulated rule conflict: AUTH_CONFLICT (T1, T2)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "detected_at_s": 100.0,
+     "message": "Data-integrity conflict in block B004: train reported there but track circuit clear",
+     "rule_id": "OCC_MISMATCH",
+     "run_id": 8,
+     "scenario_id": "S08",
+     "section_id": "B004",
+     "signal_id": null
+    },
+    "id": 21,
+    "resolved_at": null,
+    "severity": "high",
+    "source_id": "run8:S08-0001",
+    "source_type": "safety_rule",
+    "status": "open",
+    "title": "Simulated rule conflict: OCC_MISMATCH (T1)"
+   },
+   {
+    "acknowledged_at": null,
+    "created_at": "2026-01-01T00:00:00",
+    "data_label": "synthetic",
+    "detail": {
+     "detected_at_s": 40.0,
+     "message": "Train T1 telemetry is 11 s old; position uncertain",
+     "rule_id": "STALE_TELEMETRY",
+     "run_id": 7,
+     "scenario_id": "S07",
+     "section_id": null,
+     "signal_id": null
+    },
+    "id": 20,
+    "resolved_at": null,
+    "severity": "medium",
+    "source_id": "run7:S07-0001",
+    "source_type": "safety_rule",
+    "status": "open",
+    "title": "Simulated rule conflict: STALE_TELEMETRY (T1)"
+   }
+  ],
+  "notice": "Research prototype. Not a railway control, signalling or safety system.",
+  "open_alerts": 24,
+  "open_alerts_by_severity": {
+   "critical": 2,
+   "high": 9,
+   "medium": 13
+  },
+  "open_alerts_by_source": {
+   "equipment_anomaly": 2,
+   "safety_rule": 10,
+   "track_anomaly": 12
+  },
+  "simulation_runs": 10,
+  "track_anomalies": 12
+ },
+ "/safety/events": {
+  "items": [
+   {
+    "data_label": "synthetic",
+    "detected_at_s": 101.0,
+    "event_key": "S02-0001",
+    "evidence_json": {
+     "braking_decel_mps2": 0.7,
+     "follower_stopping_distance_m": 571.428571,
+     "gap_m": 1785.0,
+     "margin_m": 1213.571429,
+     "min_separation_margin_m": 200.0,
+     "reaction_time_s": 5.0,
+     "ttc_s": 119.0,
+     "ttc_warning_s": 120.0
+    },
+    "id": 1,
+    "last_seen_at_s": 140.0,
+    "message": "Simulated separation warning: T1 is 1785 m behind T2",
+    "resolved_at_s": null,
+    "rule_id": "SEPARATION_WARNING",
+    "run_id": 2,
+    "scenario_id": "S02",
+    "section_id": null,
+    "severity": "high",
+    "signal_id": null,
+    "status": "open",
+    "train_ids": [
+     "T1",
+     "T2"
+    ]
+   }
+  ],
+  "limit": 200,
+  "offset": 0,
+  "total": 1
+ },
+ "/simulator/runs/2": {
+  "created_at": "2026-01-01T00:00:00",
+  "data_label": "synthetic",
+  "events": 1,
+  "id": 2,
+  "line_json": {
+   "length_m": 20000.0,
+   "sections": [
+    {
+     "end_m": 1000.0,
+     "permitted_speed_mps": 30.0,
+     "section_id": "B000",
+     "start_m": 0.0
+    },
+    {
+     "end_m": 2000.0,
+     "permitted_speed_mps": 30.0,
+     "section_id": "B001",
+     "start_m": 1000.0
+    },
+    {
+     "end_m": 3000.0,
+     "permitted_speed_mps": 30.0,
+     "section_id": "B002",
+     "start_m": 2000.0
+    },
+    {
+     "end_m": 4000.0,
+     "permitted_speed_mps": 30.0,
+     "section_id": "B003",
+     "start_m": 3000.0
+    },
+    {
+     "end_m": 5000.0,
+     "permitted_speed_mps": 30.0,
+     "section_id": "B004",
+     "start_m": 4000.0
+    },
+    {
+     "end_m": 6000.0,
+     "permitted_speed_mps": 30.0,
+     "section_id": "B005",
+     "start_m": 5000.0
+    },
+    {
+     "end_m": 7000.0,
+     "permitted_speed_mps": 30.0,
+     "section_id": "B006",
+     "start_m": 6000.0
+    },
+    {
+     "end_m": 8000.0,
+     "permitted_speed_mps": 30.0,
+     "section_id": "B007",
+     "start_m": 7000.0
+    },
+    {
+     "end_m": 9000.0,
+     "permitted_speed_mps": 30.0,
+     "section_id": "B008",
+     "start_m": 8000.0
+    },
+    {
+     "end_m": 10000.0,
+     "permitted_speed_mps": 30.0,
+     "section_id": "B009",
+     "start_m": 9000.0
+    },
+    {
+     "end_m": 11000.0,
+     "permitted_speed_mps": 30.0,
+     "section_id": "B010",
+     "start_m": 10000.0
+    },
+    {
+     "end_m": 12000.0,
+     "permitted_speed_mps": 30.0,
+     "section_id": "B011",
+     "start_m": 11000.0
+    },
+    {
+     "end_m": 13000.0,
+     "permitted_speed_mps": 30.0,
+     "section_id": "B012",
+     "start_m": 12000.0
+    },
+    {
+     "end_m": 14000.0,
+     "permitted_speed_mps": 30.0,
+     "section_id": "B013",
+     "start_m": 13000.0
+    },
+    {
+     "end_m": 15000.0,
+     "permitted_speed_mps": 30.0,
+     "section_id": "B014",
+     "start_m": 14000.0
+    },
+    {
+     "end_m": 16000.0,
+     "permitted_speed_mps": 30.0,
+     "section_id": "B015",
+     "start_m": 15000.0
+    },
+    {
+     "end_m": 17000.0,
+     "permitted_speed_mps": 30.0,
+     "section_id": "B016",
+     "start_m": 16000.0
+    },
+    {
+     "end_m": 18000.0,
+     "permitted_speed_mps": 30.0,
+     "section_id": "B017",
+     "start_m": 17000.0
+    },
+    {
+     "end_m": 19000.0,
+     "permitted_speed_mps": 30.0,
+     "section_id": "B018",
+     "start_m": 18000.0
+    },
+    {
+     "end_m": 20000.0,
+     "permitted_speed_mps": 30.0,
+     "section_id": "B019",
+     "start_m": 19000.0
+    }
+   ],
+   "signals": [
+    {
+     "direction": "up",
+     "position_m": 1000.0,
+     "protects_section_id": "B001",
+     "signal_id": "SIG-U001"
+    },
+    {
+     "direction": "down",
+     "position_m": 1000.0,
+     "protects_section_id": "B000",
+     "signal_id": "SIG-D001"
+    },
+    {
+     "direction": "up",
+     "position_m": 2000.0,
+     "protects_section_id": "B002",
+     "signal_id": "SIG-U002"
+    },
+    {
+     "direction": "down",
+     "position_m": 2000.0,
+     "protects_section_id": "B001",
+     "signal_id": "SIG-D002"
+    },
+    {
+     "direction": "up",
+     "position_m": 3000.0,
+     "protects_section_id": "B003",
+     "signal_id": "SIG-U003"
+    },
+    {
+     "direction": "down",
+     "position_m": 3000.0,
+     "protects_section_id": "B002",
+     "signal_id": "SIG-D003"
+    },
+    {
+     "direction": "up",
+     "position_m": 4000.0,
+     "protects_section_id": "B004",
+     "signal_id": "SIG-U004"
+    },
+    {
+     "direction": "down",
+     "position_m": 4000.0,
+     "protects_section_id": "B003",
+     "signal_id": "SIG-D004"
+    },
+    {
+     "direction": "up",
+     "position_m": 5000.0,
+     "protects_section_id": "B005",
+     "signal_id": "SIG-U005"
+    },
+    {
+     "direction": "down",
+     "position_m": 5000.0,
+     "protects_section_id": "B004",
+     "signal_id": "SIG-D005"
+    },
+    {
+     "direction": "up",
+     "position_m": 6000.0,
+     "protects_section_id": "B006",
+     "signal_id": "SIG-U006"
+    },
+    {
+     "direction": "down",
+     "position_m": 6000.0,
+     "protects_section_id": "B005",
+     "signal_id": "SIG-D006"
+    },
+    {
+     "direction": "up",
+     "position_m": 7000.0,
+     "protects_section_id": "B007",
+     "signal_id": "SIG-U007"
+    },
+    {
+     "direction": "down",
+     "position_m": 7000.0,
+     "protects_section_id": "B006",
+     "signal_id": "SIG-D007"
+    },
+    {
+     "direction": "up",
+     "position_m": 8000.0,
+     "protects_section_id": "B008",
+     "signal_id": "SIG-U008"
+    },
+    {
+     "direction": "down",
+     "position_m": 8000.0,
+     "protects_section_id": "B007",
+     "signal_id": "SIG-D008"
+    },
+    {
+     "direction": "up",
+     "position_m": 9000.0,
+     "protects_section_id": "B009",
+     "signal_id": "SIG-U009"
+    },
+    {
+     "direction": "down",
+     "position_m": 9000.0,
+     "protects_section_id": "B008",
+     "signal_id": "SIG-D009"
+    },
+    {
+     "direction": "up",
+     "position_m": 10000.0,
+     "protects_section_id": "B010",
+     "signal_id": "SIG-U010"
+    },
+    {
+     "direction": "down",
+     "position_m": 10000.0,
+     "protects_section_id": "B009",
+     "signal_id": "SIG-D010"
+    },
+    {
+     "direction": "up",
+     "position_m": 11000.0,
+     "protects_section_id": "B011",
+     "signal_id": "SIG-U011"
+    },
+    {
+     "direction": "down",
+     "position_m": 11000.0,
+     "protects_section_id": "B010",
+     "signal_id": "SIG-D011"
+    },
+    {
+     "direction": "up",
+     "position_m": 12000.0,
+     "protects_section_id": "B012",
+     "signal_id": "SIG-U012"
+    },
+    {
+     "direction": "down",
+     "position_m": 12000.0,
+     "protects_section_id": "B011",
+     "signal_id": "SIG-D012"
+    },
+    {
+     "direction": "up",
+     "position_m": 13000.0,
+     "protects_section_id": "B013",
+     "signal_id": "SIG-U013"
+    },
+    {
+     "direction": "down",
+     "position_m": 13000.0,
+     "protects_section_id": "B012",
+     "signal_id": "SIG-D013"
+    },
+    {
+     "direction": "up",
+     "position_m": 14000.0,
+     "protects_section_id": "B014",
+     "signal_id": "SIG-U014"
+    },
+    {
+     "direction": "down",
+     "position_m": 14000.0,
+     "protects_section_id": "B013",
+     "signal_id": "SIG-D014"
+    },
+    {
+     "direction": "up",
+     "position_m": 15000.0,
+     "protects_section_id": "B015",
+     "signal_id": "SIG-U015"
+    },
+    {
+     "direction": "down",
+     "position_m": 15000.0,
+     "protects_section_id": "B014",
+     "signal_id": "SIG-D015"
+    },
+    {
+     "direction": "up",
+     "position_m": 16000.0,
+     "protects_section_id": "B016",
+     "signal_id": "SIG-U016"
+    },
+    {
+     "direction": "down",
+     "position_m": 16000.0,
+     "protects_section_id": "B015",
+     "signal_id": "SIG-D016"
+    },
+    {
+     "direction": "up",
+     "position_m": 17000.0,
+     "protects_section_id": "B017",
+     "signal_id": "SIG-U017"
+    },
+    {
+     "direction": "down",
+     "position_m": 17000.0,
+     "protects_section_id": "B016",
+     "signal_id": "SIG-D017"
+    },
+    {
+     "direction": "up",
+     "position_m": 18000.0,
+     "protects_section_id": "B018",
+     "signal_id": "SIG-U018"
+    },
+    {
+     "direction": "down",
+     "position_m": 18000.0,
+     "protects_section_id": "B017",
+     "signal_id": "SIG-D018"
+    },
+    {
+     "direction": "up",
+     "position_m": 19000.0,
+     "protects_section_id": "B019",
+     "signal_id": "SIG-U019"
+    },
+    {
+     "direction": "down",
+     "position_m": 19000.0,
+     "protects_section_id": "B018",
+     "signal_id": "SIG-D019"
+    }
+   ]
+  },
+  "name": "Following train closes gap",
+  "passed": true,
+  "rules_fired": [
+   "SEPARATION_WARNING"
+  ],
+  "scenario_id": "S02",
+  "seed": 2,
+  "simulator_version": "1.0.0",
+  "steps": 141
+ },
+ "/simulator/runs/2/snapshots": [
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "stop",
+     "SIG-D006": "stop",
+     "SIG-D007": "caution",
+     "SIG-D008": "proceed",
+     "SIG-D009": "stop",
+     "SIG-D010": "caution",
+     "SIG-D011": "proceed",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "caution",
+     "SIG-U004": "stop",
+     "SIG-U005": "stop",
+     "SIG-U006": "proceed",
+     "SIG-U007": "caution",
+     "SIG-U008": "stop",
+     "SIG-U009": "proceed",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8200.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B004",
+     "B005",
+     "B008"
+    ],
+    "t_s": 0.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 5000.0,
+      "reported_at_s": 0.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 5000.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 8500.0,
+      "reported_at_s": 0.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 8500.0
+     }
+    ]
+   },
+   "t_s": 0.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "stop",
+     "SIG-D006": "stop",
+     "SIG-D007": "caution",
+     "SIG-D008": "proceed",
+     "SIG-D009": "stop",
+     "SIG-D010": "caution",
+     "SIG-D011": "proceed",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "caution",
+     "SIG-U004": "stop",
+     "SIG-U005": "stop",
+     "SIG-U006": "proceed",
+     "SIG-U007": "caution",
+     "SIG-U008": "stop",
+     "SIG-U009": "proceed",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8200.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B004",
+     "B005",
+     "B008"
+    ],
+    "t_s": 5.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 5125.0,
+      "reported_at_s": 5.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 5125.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 8550.0,
+      "reported_at_s": 5.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 8550.0
+     }
+    ]
+   },
+   "t_s": 5.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "stop",
+     "SIG-D007": "caution",
+     "SIG-D008": "proceed",
+     "SIG-D009": "stop",
+     "SIG-D010": "caution",
+     "SIG-D011": "proceed",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "caution",
+     "SIG-U005": "stop",
+     "SIG-U006": "proceed",
+     "SIG-U007": "caution",
+     "SIG-U008": "stop",
+     "SIG-U009": "proceed",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8200.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B005",
+     "B008"
+    ],
+    "t_s": 10.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 5250.0,
+      "reported_at_s": 10.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 5250.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 8600.0,
+      "reported_at_s": 10.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 8600.0
+     }
+    ]
+   },
+   "t_s": 10.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "stop",
+     "SIG-D007": "caution",
+     "SIG-D008": "proceed",
+     "SIG-D009": "stop",
+     "SIG-D010": "caution",
+     "SIG-D011": "proceed",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "caution",
+     "SIG-U005": "stop",
+     "SIG-U006": "proceed",
+     "SIG-U007": "caution",
+     "SIG-U008": "stop",
+     "SIG-U009": "proceed",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8200.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B005",
+     "B008"
+    ],
+    "t_s": 15.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 5375.0,
+      "reported_at_s": 15.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 5375.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 8650.0,
+      "reported_at_s": 15.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 8650.0
+     }
+    ]
+   },
+   "t_s": 15.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "stop",
+     "SIG-D007": "caution",
+     "SIG-D008": "proceed",
+     "SIG-D009": "stop",
+     "SIG-D010": "caution",
+     "SIG-D011": "proceed",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "caution",
+     "SIG-U005": "stop",
+     "SIG-U006": "proceed",
+     "SIG-U007": "caution",
+     "SIG-U008": "stop",
+     "SIG-U009": "proceed",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8200.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B005",
+     "B008"
+    ],
+    "t_s": 20.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 5500.0,
+      "reported_at_s": 20.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 5500.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 8700.0,
+      "reported_at_s": 20.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 8700.0
+     }
+    ]
+   },
+   "t_s": 20.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "stop",
+     "SIG-D007": "caution",
+     "SIG-D008": "proceed",
+     "SIG-D009": "stop",
+     "SIG-D010": "caution",
+     "SIG-D011": "proceed",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "caution",
+     "SIG-U005": "stop",
+     "SIG-U006": "proceed",
+     "SIG-U007": "caution",
+     "SIG-U008": "stop",
+     "SIG-U009": "proceed",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8200.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B005",
+     "B008"
+    ],
+    "t_s": 25.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 5625.0,
+      "reported_at_s": 25.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 5625.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 8750.0,
+      "reported_at_s": 25.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 8750.0
+     }
+    ]
+   },
+   "t_s": 25.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "stop",
+     "SIG-D007": "caution",
+     "SIG-D008": "proceed",
+     "SIG-D009": "stop",
+     "SIG-D010": "caution",
+     "SIG-D011": "proceed",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "caution",
+     "SIG-U005": "stop",
+     "SIG-U006": "proceed",
+     "SIG-U007": "caution",
+     "SIG-U008": "stop",
+     "SIG-U009": "proceed",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8200.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B005",
+     "B008"
+    ],
+    "t_s": 30.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 5750.0,
+      "reported_at_s": 30.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 5750.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 8800.0,
+      "reported_at_s": 30.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 8800.0
+     }
+    ]
+   },
+   "t_s": 30.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "stop",
+     "SIG-D007": "caution",
+     "SIG-D008": "proceed",
+     "SIG-D009": "stop",
+     "SIG-D010": "caution",
+     "SIG-D011": "proceed",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "caution",
+     "SIG-U005": "stop",
+     "SIG-U006": "proceed",
+     "SIG-U007": "caution",
+     "SIG-U008": "stop",
+     "SIG-U009": "proceed",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8200.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B005",
+     "B008"
+    ],
+    "t_s": 35.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 5875.0,
+      "reported_at_s": 35.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 5875.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 8850.0,
+      "reported_at_s": 35.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 8850.0
+     }
+    ]
+   },
+   "t_s": 35.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "stop",
+     "SIG-D007": "stop",
+     "SIG-D008": "caution",
+     "SIG-D009": "stop",
+     "SIG-D010": "caution",
+     "SIG-D011": "proceed",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "caution",
+     "SIG-U005": "stop",
+     "SIG-U006": "stop",
+     "SIG-U007": "caution",
+     "SIG-U008": "stop",
+     "SIG-U009": "proceed",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8200.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B005",
+     "B006",
+     "B008"
+    ],
+    "t_s": 40.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 6000.0,
+      "reported_at_s": 40.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 6000.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 8900.0,
+      "reported_at_s": 40.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 8900.0
+     }
+    ]
+   },
+   "t_s": 40.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "stop",
+     "SIG-D007": "stop",
+     "SIG-D008": "caution",
+     "SIG-D009": "stop",
+     "SIG-D010": "caution",
+     "SIG-D011": "proceed",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "caution",
+     "SIG-U005": "stop",
+     "SIG-U006": "stop",
+     "SIG-U007": "caution",
+     "SIG-U008": "stop",
+     "SIG-U009": "proceed",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8200.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B005",
+     "B006",
+     "B008"
+    ],
+    "t_s": 45.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 6125.0,
+      "reported_at_s": 45.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 6125.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 8950.0,
+      "reported_at_s": 45.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 8950.0
+     }
+    ]
+   },
+   "t_s": 45.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "proceed",
+     "SIG-D007": "stop",
+     "SIG-D008": "caution",
+     "SIG-D009": "stop",
+     "SIG-D010": "stop",
+     "SIG-D011": "caution",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "proceed",
+     "SIG-U005": "caution",
+     "SIG-U006": "stop",
+     "SIG-U007": "caution",
+     "SIG-U008": "stop",
+     "SIG-U009": "stop",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8800.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B006",
+     "B008",
+     "B009"
+    ],
+    "t_s": 50.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 6250.0,
+      "reported_at_s": 50.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 6250.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 9000.0,
+      "reported_at_s": 50.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 9000.0
+     }
+    ]
+   },
+   "t_s": 50.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "proceed",
+     "SIG-D007": "stop",
+     "SIG-D008": "caution",
+     "SIG-D009": "stop",
+     "SIG-D010": "stop",
+     "SIG-D011": "caution",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "proceed",
+     "SIG-U005": "caution",
+     "SIG-U006": "stop",
+     "SIG-U007": "caution",
+     "SIG-U008": "stop",
+     "SIG-U009": "stop",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8800.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B006",
+     "B008",
+     "B009"
+    ],
+    "t_s": 55.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 6375.0,
+      "reported_at_s": 55.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 6375.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 9050.0,
+      "reported_at_s": 55.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 9050.0
+     }
+    ]
+   },
+   "t_s": 55.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "proceed",
+     "SIG-D007": "stop",
+     "SIG-D008": "caution",
+     "SIG-D009": "stop",
+     "SIG-D010": "stop",
+     "SIG-D011": "caution",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "proceed",
+     "SIG-U005": "caution",
+     "SIG-U006": "stop",
+     "SIG-U007": "caution",
+     "SIG-U008": "stop",
+     "SIG-U009": "stop",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8800.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B006",
+     "B008",
+     "B009"
+    ],
+    "t_s": 60.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 6500.0,
+      "reported_at_s": 60.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 6500.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 9100.0,
+      "reported_at_s": 60.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 9100.0
+     }
+    ]
+   },
+   "t_s": 60.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "proceed",
+     "SIG-D007": "stop",
+     "SIG-D008": "caution",
+     "SIG-D009": "stop",
+     "SIG-D010": "stop",
+     "SIG-D011": "caution",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "proceed",
+     "SIG-U005": "caution",
+     "SIG-U006": "stop",
+     "SIG-U007": "caution",
+     "SIG-U008": "stop",
+     "SIG-U009": "stop",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8800.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B006",
+     "B008",
+     "B009"
+    ],
+    "t_s": 65.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 6625.0,
+      "reported_at_s": 65.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 6625.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 9150.0,
+      "reported_at_s": 65.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 9150.0
+     }
+    ]
+   },
+   "t_s": 65.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "proceed",
+     "SIG-D007": "stop",
+     "SIG-D008": "caution",
+     "SIG-D009": "proceed",
+     "SIG-D010": "stop",
+     "SIG-D011": "caution",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "proceed",
+     "SIG-U005": "caution",
+     "SIG-U006": "stop",
+     "SIG-U007": "proceed",
+     "SIG-U008": "caution",
+     "SIG-U009": "stop",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8800.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B006",
+     "B009"
+    ],
+    "t_s": 70.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 6750.0,
+      "reported_at_s": 70.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 6750.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 9200.0,
+      "reported_at_s": 70.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 9200.0
+     }
+    ]
+   },
+   "t_s": 70.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "proceed",
+     "SIG-D007": "stop",
+     "SIG-D008": "caution",
+     "SIG-D009": "proceed",
+     "SIG-D010": "stop",
+     "SIG-D011": "caution",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "proceed",
+     "SIG-U005": "caution",
+     "SIG-U006": "stop",
+     "SIG-U007": "proceed",
+     "SIG-U008": "caution",
+     "SIG-U009": "stop",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8800.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B006",
+     "B009"
+    ],
+    "t_s": 75.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 6875.0,
+      "reported_at_s": 75.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 6875.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 9250.0,
+      "reported_at_s": 75.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 9250.0
+     }
+    ]
+   },
+   "t_s": 75.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "proceed",
+     "SIG-D007": "stop",
+     "SIG-D008": "stop",
+     "SIG-D009": "caution",
+     "SIG-D010": "stop",
+     "SIG-D011": "caution",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "proceed",
+     "SIG-U005": "caution",
+     "SIG-U006": "stop",
+     "SIG-U007": "stop",
+     "SIG-U008": "caution",
+     "SIG-U009": "stop",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8800.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B006",
+     "B007",
+     "B009"
+    ],
+    "t_s": 80.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 7000.0,
+      "reported_at_s": 80.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 7000.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 9300.0,
+      "reported_at_s": 80.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 9300.0
+     }
+    ]
+   },
+   "t_s": 80.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "proceed",
+     "SIG-D007": "stop",
+     "SIG-D008": "stop",
+     "SIG-D009": "caution",
+     "SIG-D010": "stop",
+     "SIG-D011": "caution",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "proceed",
+     "SIG-U005": "caution",
+     "SIG-U006": "stop",
+     "SIG-U007": "stop",
+     "SIG-U008": "caution",
+     "SIG-U009": "stop",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8800.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B006",
+     "B007",
+     "B009"
+    ],
+    "t_s": 85.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 7125.0,
+      "reported_at_s": 85.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 7125.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 9350.0,
+      "reported_at_s": 85.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 9350.0
+     }
+    ]
+   },
+   "t_s": 85.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "proceed",
+     "SIG-D007": "proceed",
+     "SIG-D008": "stop",
+     "SIG-D009": "caution",
+     "SIG-D010": "stop",
+     "SIG-D011": "caution",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "proceed",
+     "SIG-U005": "proceed",
+     "SIG-U006": "caution",
+     "SIG-U007": "stop",
+     "SIG-U008": "caution",
+     "SIG-U009": "stop",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8800.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B007",
+     "B009"
+    ],
+    "t_s": 90.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 7250.0,
+      "reported_at_s": 90.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 7250.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 9400.0,
+      "reported_at_s": 90.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 9400.0
+     }
+    ]
+   },
+   "t_s": 90.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "proceed",
+     "SIG-D007": "proceed",
+     "SIG-D008": "stop",
+     "SIG-D009": "caution",
+     "SIG-D010": "stop",
+     "SIG-D011": "caution",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "proceed",
+     "SIG-U005": "proceed",
+     "SIG-U006": "caution",
+     "SIG-U007": "stop",
+     "SIG-U008": "caution",
+     "SIG-U009": "stop",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8800.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B007",
+     "B009"
+    ],
+    "t_s": 95.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 7375.0,
+      "reported_at_s": 95.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 7375.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 9450.0,
+      "reported_at_s": 95.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 9450.0
+     }
+    ]
+   },
+   "t_s": 95.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "proceed",
+     "SIG-D007": "proceed",
+     "SIG-D008": "stop",
+     "SIG-D009": "caution",
+     "SIG-D010": "stop",
+     "SIG-D011": "caution",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "proceed",
+     "SIG-U005": "proceed",
+     "SIG-U006": "caution",
+     "SIG-U007": "stop",
+     "SIG-U008": "caution",
+     "SIG-U009": "stop",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8800.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B007",
+     "B009"
+    ],
+    "t_s": 100.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 7500.0,
+      "reported_at_s": 100.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 7500.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 9500.0,
+      "reported_at_s": 100.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 9500.0
+     }
+    ]
+   },
+   "t_s": 100.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "proceed",
+     "SIG-D007": "proceed",
+     "SIG-D008": "stop",
+     "SIG-D009": "caution",
+     "SIG-D010": "stop",
+     "SIG-D011": "caution",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "proceed",
+     "SIG-U005": "proceed",
+     "SIG-U006": "caution",
+     "SIG-U007": "stop",
+     "SIG-U008": "caution",
+     "SIG-U009": "stop",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8800.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B007",
+     "B009"
+    ],
+    "t_s": 105.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 7625.0,
+      "reported_at_s": 105.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 7625.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 9550.0,
+      "reported_at_s": 105.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 9550.0
+     }
+    ]
+   },
+   "t_s": 105.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "proceed",
+     "SIG-D007": "proceed",
+     "SIG-D008": "stop",
+     "SIG-D009": "caution",
+     "SIG-D010": "stop",
+     "SIG-D011": "caution",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "proceed",
+     "SIG-U005": "proceed",
+     "SIG-U006": "caution",
+     "SIG-U007": "stop",
+     "SIG-U008": "caution",
+     "SIG-U009": "stop",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8800.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B007",
+     "B009"
+    ],
+    "t_s": 110.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 7750.0,
+      "reported_at_s": 110.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 7750.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 9600.0,
+      "reported_at_s": 110.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 9600.0
+     }
+    ]
+   },
+   "t_s": 110.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "proceed",
+     "SIG-D007": "proceed",
+     "SIG-D008": "stop",
+     "SIG-D009": "caution",
+     "SIG-D010": "stop",
+     "SIG-D011": "caution",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "proceed",
+     "SIG-U005": "proceed",
+     "SIG-U006": "caution",
+     "SIG-U007": "stop",
+     "SIG-U008": "caution",
+     "SIG-U009": "stop",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8800.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B007",
+     "B009"
+    ],
+    "t_s": 115.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 7875.0,
+      "reported_at_s": 115.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 7875.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 9650.0,
+      "reported_at_s": 115.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 9650.0
+     }
+    ]
+   },
+   "t_s": 115.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "proceed",
+     "SIG-D007": "proceed",
+     "SIG-D008": "stop",
+     "SIG-D009": "stop",
+     "SIG-D010": "stop",
+     "SIG-D011": "caution",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "proceed",
+     "SIG-U005": "proceed",
+     "SIG-U006": "caution",
+     "SIG-U007": "stop",
+     "SIG-U008": "stop",
+     "SIG-U009": "stop",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8800.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B007",
+     "B008",
+     "B009"
+    ],
+    "t_s": 120.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 8000.0,
+      "reported_at_s": 120.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 8000.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 9700.0,
+      "reported_at_s": 120.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 9700.0
+     }
+    ]
+   },
+   "t_s": 120.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "proceed",
+     "SIG-D007": "proceed",
+     "SIG-D008": "stop",
+     "SIG-D009": "stop",
+     "SIG-D010": "stop",
+     "SIG-D011": "caution",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "proceed",
+     "SIG-U005": "proceed",
+     "SIG-U006": "caution",
+     "SIG-U007": "stop",
+     "SIG-U008": "stop",
+     "SIG-U009": "stop",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8800.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B007",
+     "B008",
+     "B009"
+    ],
+    "t_s": 125.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 8125.0,
+      "reported_at_s": 125.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 8125.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 9750.0,
+      "reported_at_s": 125.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 9750.0
+     }
+    ]
+   },
+   "t_s": 125.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "proceed",
+     "SIG-D007": "proceed",
+     "SIG-D008": "proceed",
+     "SIG-D009": "stop",
+     "SIG-D010": "stop",
+     "SIG-D011": "caution",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "proceed",
+     "SIG-U005": "proceed",
+     "SIG-U006": "proceed",
+     "SIG-U007": "caution",
+     "SIG-U008": "stop",
+     "SIG-U009": "stop",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8800.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B008",
+     "B009"
+    ],
+    "t_s": 130.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 8250.0,
+      "reported_at_s": 130.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 8250.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 9800.0,
+      "reported_at_s": 130.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 9800.0
+     }
+    ]
+   },
+   "t_s": 130.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "proceed",
+     "SIG-D007": "proceed",
+     "SIG-D008": "proceed",
+     "SIG-D009": "stop",
+     "SIG-D010": "stop",
+     "SIG-D011": "caution",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "proceed",
+     "SIG-U005": "proceed",
+     "SIG-U006": "proceed",
+     "SIG-U007": "caution",
+     "SIG-U008": "stop",
+     "SIG-U009": "stop",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8800.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B008",
+     "B009"
+    ],
+    "t_s": 135.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 8375.0,
+      "reported_at_s": 135.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 8375.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 9850.0,
+      "reported_at_s": 135.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 9850.0
+     }
+    ]
+   },
+   "t_s": 135.0
+  },
+  {
+   "state_json": {
+    "aspects": {
+     "SIG-D001": "proceed",
+     "SIG-D002": "proceed",
+     "SIG-D003": "proceed",
+     "SIG-D004": "proceed",
+     "SIG-D005": "proceed",
+     "SIG-D006": "proceed",
+     "SIG-D007": "proceed",
+     "SIG-D008": "proceed",
+     "SIG-D009": "stop",
+     "SIG-D010": "stop",
+     "SIG-D011": "caution",
+     "SIG-D012": "proceed",
+     "SIG-D013": "proceed",
+     "SIG-D014": "proceed",
+     "SIG-D015": "proceed",
+     "SIG-D016": "proceed",
+     "SIG-D017": "proceed",
+     "SIG-D018": "proceed",
+     "SIG-D019": "proceed",
+     "SIG-U001": "proceed",
+     "SIG-U002": "proceed",
+     "SIG-U003": "proceed",
+     "SIG-U004": "proceed",
+     "SIG-U005": "proceed",
+     "SIG-U006": "proceed",
+     "SIG-U007": "caution",
+     "SIG-U008": "stop",
+     "SIG-U009": "stop",
+     "SIG-U010": "proceed",
+     "SIG-U011": "proceed",
+     "SIG-U012": "proceed",
+     "SIG-U013": "proceed",
+     "SIG-U014": "proceed",
+     "SIG-U015": "proceed",
+     "SIG-U016": "proceed",
+     "SIG-U017": "proceed",
+     "SIG-U018": "proceed",
+     "SIG-U019": "proceed"
+    },
+    "authorities": {
+     "T1": 8800.0,
+     "T2": 15000.0
+    },
+    "data_label": "synthetic",
+    "occupied_sections": [
+     "B008",
+     "B009"
+    ],
+    "t_s": 140.0,
+    "trains": [
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 8500.0,
+      "reported_at_s": 140.0,
+      "route_id": "R1",
+      "speed_mps": 25.0,
+      "status": "running",
+      "train_id": "T1",
+      "train_length_m": 200.0,
+      "true_position_m": 8500.0
+     },
+     {
+      "acceleration_mps2": 0.0,
+      "direction": "up",
+      "position_m": 9900.0,
+      "reported_at_s": 140.0,
+      "route_id": "R1",
+      "speed_mps": 10.0,
+      "status": "running",
+      "train_id": "T2",
+      "train_length_m": 200.0,
+      "true_position_m": 9900.0
+     }
+    ]
+   },
+   "t_s": 140.0
+  }
+ ],
+ "/simulator/scenarios": [
+  {
+   "data_label": "synthetic",
+   "description": "Two trains run in the same direction, well separated and within every limit.",
+   "duration_s": 180.0,
+   "expected_rules": [],
+   "latest_run_id": 1,
+   "name": "Normal operation",
+   "scenario_id": "S01",
+   "scenario_type": "normal",
+   "trains": 2
+  },
+  {
+   "data_label": "synthetic",
+   "description": "T1 runs at 25 m/s behind T2 at 10 m/s. The time to collision drops below the configured warning and a separation warning is raised before T1 reaches the signal protecting T2.",
+   "duration_s": 140.0,
+   "expected_rules": [
+    "SEPARATION_WARNING"
+   ],
+   "latest_run_id": 2,
+   "name": "Following train closes gap",
+   "scenario_id": "S02",
+   "scenario_type": "separation",
+   "trains": 2
+  },
+  {
+   "data_label": "synthetic",
+   "description": "Two stationary trains are both placed in block B005 at the same time.",
+   "duration_s": 30.0,
+   "expected_rules": [
+    "OCC_CONFLICT"
+   ],
+   "latest_run_id": 3,
+   "name": "Same-block conflict",
+   "scenario_id": "S03",
+   "scenario_type": "occupancy",
+   "trains": 2
+  },
+  {
+   "data_label": "synthetic",
+   "description": "T1 keeps running at 15 m/s past the end of its simulated movement authority at 3000 m.",
+   "duration_s": 120.0,
+   "expected_rules": [
+    "AUTH_OVERRUN"
+   ],
+   "latest_run_id": 4,
+   "name": "Authority overrun",
+   "scenario_id": "S04",
+   "scenario_type": "authority",
+   "trains": 1
+  },
+  {
+   "data_label": "synthetic",
+   "description": "Signal SIG-U004 is held at stop (no route set) and T1 passes it at 20 m/s.",
+   "duration_s": 100.0,
+   "expected_rules": [
+    "SIGNAL_PASS"
+   ],
+   "latest_run_id": 5,
+   "name": "Restrictive signal pass",
+   "scenario_id": "S05",
+   "scenario_type": "signal",
+   "trains": 1
+  },
+  {
+   "data_label": "synthetic",
+   "description": "T1 runs at 25 m/s through a 15 m/s restriction on blocks B005 and B006. The warning clears once the whole train has left the restriction.",
+   "duration_s": 200.0,
+   "expected_rules": [
+    "OVERSPEED"
+   ],
+   "latest_run_id": 6,
+   "name": "Overspeed",
+   "scenario_id": "S06",
+   "scenario_type": "speed",
+   "trains": 1
+  },
+  {
+   "data_label": "synthetic",
+   "description": "T1 stops reporting at 30 s. After the freshness limit a stale-data warning is raised and the train's possible position is widened, so the stale report is not treated as safe.",
+   "duration_s": 90.0,
+   "expected_rules": [
+    "STALE_TELEMETRY"
+   ],
+   "latest_run_id": 7,
+   "name": "Stale telemetry",
+   "scenario_id": "S07",
+   "scenario_type": "telemetry",
+   "trains": 1
+  },
+  {
+   "data_label": "synthetic",
+   "description": "The track circuit of block B004 is stuck clear, so it disagrees with T1's reported position.",
+   "duration_s": 180.0,
+   "expected_rules": [
+    "OCC_MISMATCH"
+   ],
+   "latest_run_id": 8,
+   "name": "Occupancy mismatch",
+   "scenario_id": "S08",
+   "scenario_type": "data_integrity",
+   "trains": 1
+  },
+  {
+   "data_label": "synthetic",
+   "description": "T1 (up) and T2 (down) approach each other at 30 m/s on the single line, with simulated authorities that overlap between 9000 m and 11000 m.",
+   "duration_s": 60.0,
+   "expected_rules": [
+    "AUTH_CONFLICT",
+    "HEAD_ON_CLOSING"
+   ],
+   "latest_run_id": 9,
+   "name": "Head-on approach",
+   "scenario_id": "S09",
+   "scenario_type": "head_on",
+   "trains": 2
+  },
+  {
+   "data_label": "synthetic",
+   "description": "T1 closes on T2 and raises a separation warning, then brakes to T2's speed. The warning resolves and stays in the event history.",
+   "duration_s": 160.0,
+   "expected_rules": [
+    "SEPARATION_WARNING"
+   ],
+   "latest_run_id": 10,
+   "name": "Recovery",
+   "scenario_id": "S10",
+   "scenario_type": "recovery",
+   "trains": 2
+  }
+ ],
+ "/track/anomalies": {
+  "items": [
+   {
+    "chainage_m": 36310.99732468317,
+    "data_label": "synthetic",
+    "id": 4,
+    "lat": 7.227126102024173,
+    "location_confidence": "high",
+    "lon": 80.04155498662341,
+    "model_version_id": 2,
+    "score": 8.248893052557657,
+    "threshold": 3.5,
+    "timestamp_end": "2026-01-11T00:04:55.354748",
+    "timestamp_start": "2026-01-11T00:04:36.354748"
+   },
+   {
+    "chainage_m": 24235.186236714817,
+    "data_label": "synthetic",
+    "id": 1,
+    "lat": 7.118335011141575,
+    "location_confidence": "medium",
+    "lon": 79.98117593118357,
+    "model_version_id": 2,
+    "score": 8.031623200794927,
+    "threshold": 3.5,
+    "timestamp_end": "2026-01-10T23:20:44.655608",
+    "timestamp_start": "2026-01-10T23:20:33.655608"
+   },
+   {
+    "chainage_m": 12929.213630086682,
+    "data_label": "synthetic",
+    "id": 10,
+    "lat": 7.016479402072854,
+    "location_confidence": "low",
+    "lon": 79.92464606815044,
+    "model_version_id": 2,
+    "score": 7.618750687046623,
+    "threshold": 3.5,
+    "timestamp_end": "2026-01-06T02:47:15.550496",
+    "timestamp_start": "2026-01-06T02:47:09.550496"
+   },
+   {
+    "chainage_m": null,
+    "data_label": "synthetic",
+    "id": 12,
+    "lat": null,
+    "location_confidence": "none",
+    "lon": null,
+    "model_version_id": 2,
+    "score": 6.87717195063737,
+    "threshold": 3.5,
+    "timestamp_end": "2026-01-05T10:41:02.106797",
+    "timestamp_start": "2026-01-05T10:41:00.106797"
+   },
+   {
+    "chainage_m": 20331.49698653225,
+    "data_label": "synthetic",
+    "id": 7,
+    "lat": 7.083166639518309,
+    "location_confidence": "low",
+    "lon": 79.96165748493266,
+    "model_version_id": 2,
+    "score": 6.252644137097203,
+    "threshold": 3.5,
+    "timestamp_end": "2026-01-08T21:57:05.482117",
+    "timestamp_start": "2026-01-08T21:56:58.482117"
+   },
+   {
+    "chainage_m": 36988.11412839413,
+    "data_label": "synthetic",
+    "id": 9,
+    "lat": 7.233226253408956,
+    "location_confidence": "high",
+    "lon": 80.04494057064197,
+    "model_version_id": 2,
+    "score": 6.2317083785978955,
+    "threshold": 3.5,
+    "timestamp_end": "2026-01-06T07:00:30.499808",
+    "timestamp_start": "2026-01-06T07:00:13.499808"
+   },
+   {
+    "chainage_m": 4493.741088570963,
+    "data_label": "synthetic",
+    "id": 5,
+    "lat": 6.94048415395109,
+    "location_confidence": "high",
+    "lon": 79.88246870544286,
+    "model_version_id": 2,
+    "score": 6.047067693335652,
+    "threshold": 3.5,
+    "timestamp_end": "2026-01-11T08:13:52.142814",
+    "timestamp_start": "2026-01-11T08:13:44.142814"
+   },
+   {
+    "chainage_m": null,
+    "data_label": "synthetic",
+    "id": 2,
+    "lat": null,
+    "location_confidence": "none",
+    "lon": null,
+    "model_version_id": 2,
+    "score": 5.821621194133051,
+    "threshold": 3.5,
+    "timestamp_end": "2026-01-05T19:14:49.742593",
+    "timestamp_start": "2026-01-05T19:14:40.742593"
+   },
+   {
+    "chainage_m": 15407.951419228257,
+    "data_label": "synthetic",
+    "id": 8,
+    "lat": 7.038810373146201,
+    "location_confidence": "medium",
+    "lon": 79.93703975709614,
+    "model_version_id": 2,
+    "score": 5.27648939414178,
+    "threshold": 3.5,
+    "timestamp_end": "2026-01-14T04:48:09.361463",
+    "timestamp_start": "2026-01-14T04:48:07.361463"
+   },
+   {
+    "chainage_m": 2584.3383656156116,
+    "data_label": "synthetic",
+    "id": 6,
+    "lat": 6.923282327618159,
+    "location_confidence": "high",
+    "lon": 79.87292169182808,
+    "model_version_id": 2,
+    "score": 4.97941256163533,
+    "threshold": 3.5,
+    "timestamp_end": "2026-01-08T00:03:00.096358",
+    "timestamp_start": "2026-01-08T00:02:41.096358"
+   },
+   {
+    "chainage_m": 14409.14403945542,
+    "data_label": "synthetic",
+    "id": 11,
+    "lat": 7.029812108463562,
+    "location_confidence": "low",
+    "lon": 79.93204572019728,
+    "model_version_id": 2,
+    "score": 4.822890354329759,
+    "threshold": 3.5,
+    "timestamp_end": "2026-01-09T14:46:13.927393",
+    "timestamp_start": "2026-01-09T14:46:01.927393"
+   },
+   {
+    "chainage_m": 9885.366080354324,
+    "data_label": "synthetic",
+    "id": 3,
+    "lat": 6.989057352075265,
+    "location_confidence": "medium",
+    "lon": 79.90942683040177,
+    "model_version_id": 2,
+    "score": 4.147651663378026,
+    "threshold": 3.5,
+    "timestamp_end": "2026-01-11T22:31:02.073497",
+    "timestamp_start": "2026-01-11T22:30:54.073497"
+   }
+  ],
+  "limit": 200,
+  "offset": 0,
+  "total": 12
+ },
+ "/track/summary": {
+  "by_confidence": {
+   "high": 4,
+   "low": 3,
+   "medium": 3,
+   "none": 2
+  },
+  "chainage_max_m": 36988.11412839413,
+  "chainage_min_m": 2584.3383656156116,
+  "located": 10,
+  "notice": "Unlabelled data: an anomaly is an unusual vibration pattern, not an inspected defect.",
+  "total": 12
+ }
+}

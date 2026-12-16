@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "railguard"
-version = "0.1.0"
+version = "1.0.0"
 description = "RailGuard AI: railway safety intelligence, predictive maintenance and simulated conflict monitoring (research prototype)."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = { text = "MIT" }
 authors = [{ name = "Dinusha Ekanayake" }]
-# Phase-specific deps (FastAPI, SQLAlchemy, MLflow, ...) are added when their phase begins.
+# Phase-specific deps are added when their phase begins.
 dependencies = [
     "pandas>=2.2",
     "numpy>=1.26",
@@ -18,6 +18,10 @@ dependencies = [
     "scikit-learn>=1.5",
     "pyarrow>=16",
     "pydantic>=2.7",
+    "pyyaml>=6",
+    "fastapi>=0.115",
+    "sqlalchemy>=2.0.30",
+    "uvicorn[standard]>=0.30",
 ]
 
 [project.optional-dependencies]
@@ -27,7 +31,12 @@ dev = [
     "ruff>=0.6",
     "mypy>=1.10",
     "pre-commit>=3.7",
+    "types-PyYAML>=6",
+    "pandas-stubs>=2.2",
+    "httpx2>=2.18",
 ]
+postgres = ["psycopg[binary]>=3.2"]
+mlops = ["mlflow>=3.1"]
 analysis = [
     "matplotlib>=3.9",
     "seaborn>=0.13",
@@ -56,12 +65,16 @@ show_missing = true
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+extend-exclude = ["notebooks"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "N"]
 
+[tool.ruff.lint.per-file-ignores]
+"scripts/build_eda_notebook.py" = ["E501"]
+
 [tool.mypy]
 python_version = "3.12"
 strict = true
-packages = ["railguard"]
+packages = ["railguard", "scripts.sdd"]
 mypy_path = "src"

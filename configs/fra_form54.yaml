@@ -1,0 +1,16 @@
+# FRA Form 54 descriptive analysis (spec 004). Counts only: no exposure denominator.
+dataset:
+  path: "datasets/raw/Rail_Equipment_Accident_Incident_Data_(Form_54)_20261101.csv"
+  sha256: 031ce299c3aa029dd985ab147b3daa8071a0b4173dfe683fb05390b0a9dae5cb
+  # Columns are matched by alias. If a required one (railroad, accident_number, date) or a
+  # summary field is not found, map canonical -> source names here, for example:
+  # column_overrides: {total_damage: "Total Damage Cost", killed: "Total Killed"}
+  column_overrides: {}
+grain:
+  # Also merge reports from different railroads that share date, time, state, county and
+  # accident type when neither names the other. Off by default: it can join unrelated events.
+  match_by_place_time: false
+output:
+  summary_dir: docs/analysis/fra
+  extract: datasets/processed/fra_accidents.parquet
+  top: 15
