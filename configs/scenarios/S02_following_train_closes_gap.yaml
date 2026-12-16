@@ -1,0 +1,20 @@
+scenario_id: S02
+name: Following train closes gap
+scenario_type: separation
+description: >-
+  T1 runs at 25 m/s behind T2 at 10 m/s. The time to collision drops below the configured
+  warning and a separation warning is raised before T1 reaches the signal protecting T2.
+seed: 2
+duration_s: 140
+line:
+  n_sections: 20
+  section_length_m: 1000
+  default_speed_mps: 30
+trains:
+  - {train_id: T1, position_m: 5000, speed_mps: 25, direction: up, train_length_m: 200, authority_limit_m: 8200}
+  - {train_id: T2, position_m: 8500, speed_mps: 10, direction: up, train_length_m: 200, authority_limit_m: 15000}
+events:
+  - {kind: set_authority, at_s: 50, train_id: T1, limit_m: 8800}
+expected:
+  rules: [SEPARATION_WARNING]
+  open_at_end: [SEPARATION_WARNING]

@@ -1,0 +1,16 @@
+scenario_id: S01
+name: Normal operation
+scenario_type: normal
+description: Two trains run in the same direction, well separated and within every limit.
+seed: 1
+duration_s: 180
+line:
+  n_sections: 20
+  section_length_m: 1000
+  default_speed_mps: 30
+trains:
+  - {train_id: T1, position_m: 2000, speed_mps: 20, direction: up, train_length_m: 200, authority_limit_m: 7000}
+  - {train_id: T2, position_m: 8000, speed_mps: 20, direction: up, train_length_m: 200, authority_limit_m: 16000}
+expected:
+  rules: []
+  open_at_end: []

@@ -1,0 +1,19 @@
+scenario_id: S06
+name: Overspeed
+scenario_type: speed
+description: >-
+  T1 runs at 25 m/s through a 15 m/s restriction on blocks B005 and B006. The warning clears
+  once the whole train has left the restriction.
+seed: 6
+duration_s: 200
+line:
+  n_sections: 20
+  section_length_m: 1000
+  default_speed_mps: 30
+  speed_zones:
+    - {from_index: 5, to_index: 6, permitted_speed_mps: 15}
+trains:
+  - {train_id: T1, position_m: 3000, speed_mps: 25, direction: up, train_length_m: 200, authority_limit_m: 15000}
+expected:
+  rules: [OVERSPEED]
+  open_at_end: []

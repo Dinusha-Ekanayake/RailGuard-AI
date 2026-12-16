@@ -1,0 +1,19 @@
+scenario_id: S07
+name: Stale telemetry
+scenario_type: telemetry
+description: >-
+  T1 stops reporting at 30 s. After the freshness limit a stale-data warning is raised and the
+  train's possible position is widened, so the stale report is not treated as safe.
+seed: 7
+duration_s: 90
+line:
+  n_sections: 20
+  section_length_m: 1000
+  default_speed_mps: 30
+trains:
+  - {train_id: T1, position_m: 2000, speed_mps: 20, direction: up, train_length_m: 200, authority_limit_m: 12000}
+events:
+  - {kind: telemetry_loss, at_s: 30, train_id: T1}
+expected:
+  rules: [STALE_TELEMETRY]
+  open_at_end: [STALE_TELEMETRY]

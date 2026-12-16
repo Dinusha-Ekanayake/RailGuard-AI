@@ -1,0 +1,17 @@
+scenario_id: S05
+name: Restrictive signal pass
+scenario_type: signal
+description: Signal SIG-U004 is held at stop (no route set) and T1 passes it at 20 m/s.
+seed: 5
+duration_s: 100
+line:
+  n_sections: 20
+  section_length_m: 1000
+  default_speed_mps: 30
+trains:
+  - {train_id: T1, position_m: 2500, speed_mps: 20, direction: up, train_length_m: 200, authority_limit_m: 9000}
+events:
+  - {kind: force_aspect, at_s: 0, signal_id: SIG-U004, aspect: stop}
+expected:
+  rules: [SIGNAL_PASS]
+  open_at_end: [SIGNAL_PASS]
