@@ -2,6 +2,15 @@
 
 Newest entry at the top. Each entry records what was done, the decisions made and what comes next.
 
+## 2026-12-16: Spec 003 implemented (track vibration)
+**Done**
+- T-003-01 to T-003-08: alias-based loader, quality report, windowed features, GPS alignment, stability metrics, experiment runner, CLI and slow real-data test.
+- Synthetic burst ranks first for E0 and E1 at the right chainage; tests cover feature maths against reference statistics and trailing-only windows.
+
+**Decisions:** nominal 40 Hz fixed by config; gap segments at 1 s; mean and rms excluded from scoring; concentration compared with seeded random placement because sparse flags cluster by chance.
+
+**Next:** run `python -m scripts.run_exp003` on the real file and fill the dataset card; spec 004 (FRA Form 54).
+
 ## 2026-12-16: Spec 005 implemented (simulator and rule engine)
 **Done**
 - T-005-01 to T-005-09: simulator objects, scenario schema, fixed-step simulator with telemetry, track circuits and automatic signals, ten rule checks, rule engine with lifecycle (open, resolved, acknowledged, history kept), ML annotation boundary, scenarios S01 to S10 and `scripts/run_scenarios.py`.
