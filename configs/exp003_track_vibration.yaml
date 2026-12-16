@@ -1,0 +1,36 @@
+# EXP-003: unsupervised anomaly scoring of track vibration (Zenodo 17607068, vibration_raw.csv).
+# Outputs are statistical anomaly scores in onboard sensor data, never inspected track defects.
+dataset:
+  path: datasets/raw/vibration_raw.csv
+  sha256: fcd58729a7c3bee7e970c3b5a29133d6be39f953fcbb98358f4ea5c187830abd
+  # The CSV header is not documented on Zenodo. Columns are matched by alias; if the loader
+  # stops with "required column not found", map canonical -> source names here, for example:
+  # column_overrides: {timestamp: "time_ms", acc_x: "ax", acc_y: "ay", acc_z: "az"}
+  column_overrides: {}
+quality:
+  gap_threshold_s: 1.0  # 40 samples at the nominal rate
+features:
+  window_s: [1, 2, 5]
+  sample_rate_hz: 40  # nominal rate from the Zenodo record; fixed, never inferred
+  stride_s: 1.0
+  min_coverage: 0.8
+  max_gap_s: 1.0  # a gap strictly longer than this starts a new segment
+  fft_bands_hz: [[0.5, 2], [2, 5], [5, 10], [10, 20]]
+  include_gyro: true
+gps:
+  fix_age_high_s: 1.0
+  interp_max_s: 10.0
+  nearest_max_s: 30.0
+  max_plausible_speed_mps: 120.0
+scoring:
+  fit_fraction: 0.5  # first half of scoring windows, chronologically
+  threshold_quantile: 0.99
+  exclude_stats: [mean, rms]  # orientation and gravity, not vibration
+  seed: 42
+  stability_seeds: [1, 2, 3, 4, 5]
+  top_fraction: 0.01
+  chainage_bin_m: 1000
+  isolation_forest:
+    n_estimators: 200
+    max_samples: 256
+    contamination: auto
