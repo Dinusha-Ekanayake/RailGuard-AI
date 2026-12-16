@@ -9,8 +9,8 @@ From master doc §16.1. Status: Open, Mitigating or Closed.
 | R03 | Vibration anomaly misread as a track defect | Neutral wording; no defect claims without inspection labels | Open |
 | R04 | FRA post-event leakage | Define the prediction time; exclude post-event fields | Open |
 | R05 | Historical data bias | Document reporting thresholds and exposure-denominator limits | Open |
-| R06 | Synthetic data mistaken for real | `synthetic` flag in the DB, UI and exports | Open |
-| R07 | ML mistaken for safety authority | Separate rule engine; ML cannot suppress rules; disclaimer | Open |
+| R06 | Synthetic data mistaken for real | `synthetic` flag in the DB, UI and exports; every simulator snapshot and rule event carries `data_label: synthetic` (spec 005) | Mitigating |
+| R07 | ML mistaken for safety authority | Separate rule engine; ML scores are annotations only and a test proves they cannot suppress events (spec 005); disclaimer | Mitigating |
 | R08 | Scope expansion | Finish the equipment anomaly vertical slice first | Open |
 | R09 | Large data accidentally committed | `.gitignore` plus CI check that rejects files over 5 MB | Mitigating |
 | R10 | MetroPT-3 failure table is unreliable (duplicate "#1", event 2 maintenance date before the failure, approximate times, unknown timezone) | Labels use only window timestamps; corrections noted in `configs/metropt3_failure_windows.yaml`; pre-event horizon is configurable; results reported as event counts | Mitigating |

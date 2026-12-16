@@ -1,0 +1,471 @@
+{
+  "all_passed": true,
+  "data_label": "synthetic",
+  "rule_config": {
+    "braking_decel_mps2": 0.7,
+    "head_on_ttc_s": 180.0,
+    "min_separation_margin_m": 200.0,
+    "overspeed_tolerance_mps": 0.5,
+    "reaction_time_s": 5.0,
+    "stale_after_s": 10.0,
+    "ttc_warning_s": 120.0
+  },
+  "scenarios": [
+    {
+      "data_label": "synthetic",
+      "events": [],
+      "expected_open_at_end": [],
+      "expected_rules": [],
+      "fired_rules": [],
+      "name": "Normal operation",
+      "open_at_end": [],
+      "passed": true,
+      "scenario_id": "S01",
+      "scenario_type": "normal",
+      "seed": 1,
+      "simulator_version": "1.0.0"
+    },
+    {
+      "data_label": "synthetic",
+      "events": [
+        {
+          "acknowledged_at_s": null,
+          "data_label": "synthetic",
+          "detected_at_s": 101.0,
+          "event_id": "S02-0001",
+          "evidence": {
+            "braking_decel_mps2": 0.7,
+            "follower_stopping_distance_m": 571.428571,
+            "gap_m": 1785.0,
+            "margin_m": 1213.571429,
+            "min_separation_margin_m": 200.0,
+            "reaction_time_s": 5.0,
+            "ttc_s": 119.0,
+            "ttc_warning_s": 120.0
+          },
+          "last_seen_at_s": 140.0,
+          "message": "Simulated separation warning: T1 is 1785 m behind T2",
+          "ml_annotation": {},
+          "resolved_at_s": null,
+          "rule_id": "SEPARATION_WARNING",
+          "scenario_id": "S02",
+          "section_id": null,
+          "severity": "high",
+          "signal_id": null,
+          "status": "open",
+          "train_ids": [
+            "T1",
+            "T2"
+          ]
+        }
+      ],
+      "expected_open_at_end": [
+        "SEPARATION_WARNING"
+      ],
+      "expected_rules": [
+        "SEPARATION_WARNING"
+      ],
+      "fired_rules": [
+        "SEPARATION_WARNING"
+      ],
+      "name": "Following train closes gap",
+      "open_at_end": [
+        "SEPARATION_WARNING"
+      ],
+      "passed": true,
+      "scenario_id": "S02",
+      "scenario_type": "separation",
+      "seed": 2,
+      "simulator_version": "1.0.0"
+    },
+    {
+      "data_label": "synthetic",
+      "events": [
+        {
+          "acknowledged_at_s": null,
+          "data_label": "synthetic",
+          "detected_at_s": 0.0,
+          "event_id": "S03-0001",
+          "evidence": {},
+          "last_seen_at_s": 30.0,
+          "message": "Simulated occupancy conflict: T1, T2 in block B005",
+          "ml_annotation": {},
+          "resolved_at_s": null,
+          "rule_id": "OCC_CONFLICT",
+          "scenario_id": "S03",
+          "section_id": "B005",
+          "severity": "critical",
+          "signal_id": null,
+          "status": "open",
+          "train_ids": [
+            "T1",
+            "T2"
+          ]
+        }
+      ],
+      "expected_open_at_end": [
+        "OCC_CONFLICT"
+      ],
+      "expected_rules": [
+        "OCC_CONFLICT"
+      ],
+      "fired_rules": [
+        "OCC_CONFLICT"
+      ],
+      "name": "Same-block conflict",
+      "open_at_end": [
+        "OCC_CONFLICT"
+      ],
+      "passed": true,
+      "scenario_id": "S03",
+      "scenario_type": "occupancy",
+      "seed": 3,
+      "simulator_version": "1.0.0"
+    },
+    {
+      "data_label": "synthetic",
+      "events": [
+        {
+          "acknowledged_at_s": null,
+          "data_label": "synthetic",
+          "detected_at_s": 67.0,
+          "event_id": "S04-0001",
+          "evidence": {
+            "limit_m": 3000.0,
+            "position_m": 3005.0
+          },
+          "last_seen_at_s": 120.0,
+          "message": "Train T1 is 5 m beyond its simulated authority",
+          "ml_annotation": {},
+          "resolved_at_s": null,
+          "rule_id": "AUTH_OVERRUN",
+          "scenario_id": "S04",
+          "section_id": null,
+          "severity": "high",
+          "signal_id": null,
+          "status": "open",
+          "train_ids": [
+            "T1"
+          ]
+        }
+      ],
+      "expected_open_at_end": [
+        "AUTH_OVERRUN"
+      ],
+      "expected_rules": [
+        "AUTH_OVERRUN"
+      ],
+      "fired_rules": [
+        "AUTH_OVERRUN"
+      ],
+      "name": "Authority overrun",
+      "open_at_end": [
+        "AUTH_OVERRUN"
+      ],
+      "passed": true,
+      "scenario_id": "S04",
+      "scenario_type": "authority",
+      "seed": 4,
+      "simulator_version": "1.0.0"
+    },
+    {
+      "data_label": "synthetic",
+      "events": [
+        {
+          "acknowledged_at_s": null,
+          "data_label": "synthetic",
+          "detected_at_s": 75.0,
+          "event_id": "S05-0001",
+          "evidence": {
+            "signal_position_m": 4000.0
+          },
+          "last_seen_at_s": 75.0,
+          "message": "Train T1 passed simulated signal SIG-U004 at stop",
+          "ml_annotation": {},
+          "resolved_at_s": null,
+          "rule_id": "SIGNAL_PASS",
+          "scenario_id": "S05",
+          "section_id": "B004",
+          "severity": "high",
+          "signal_id": "SIG-U004",
+          "status": "open",
+          "train_ids": [
+            "T1"
+          ]
+        }
+      ],
+      "expected_open_at_end": [
+        "SIGNAL_PASS"
+      ],
+      "expected_rules": [
+        "SIGNAL_PASS"
+      ],
+      "fired_rules": [
+        "SIGNAL_PASS"
+      ],
+      "name": "Restrictive signal pass",
+      "open_at_end": [
+        "SIGNAL_PASS"
+      ],
+      "passed": true,
+      "scenario_id": "S05",
+      "scenario_type": "signal",
+      "seed": 5,
+      "simulator_version": "1.0.0"
+    },
+    {
+      "data_label": "synthetic",
+      "events": [
+        {
+          "acknowledged_at_s": null,
+          "data_label": "synthetic",
+          "detected_at_s": 80.0,
+          "event_id": "S06-0001",
+          "evidence": {
+            "permitted_speed_mps": 15.0,
+            "speed_mps": 25.0
+          },
+          "last_seen_at_s": 167.0,
+          "message": "Train T1 at 25.0 m/s exceeds 15.0 m/s",
+          "ml_annotation": {},
+          "resolved_at_s": 168.0,
+          "rule_id": "OVERSPEED",
+          "scenario_id": "S06",
+          "section_id": "B005",
+          "severity": "medium",
+          "signal_id": null,
+          "status": "resolved",
+          "train_ids": [
+            "T1"
+          ]
+        }
+      ],
+      "expected_open_at_end": [],
+      "expected_rules": [
+        "OVERSPEED"
+      ],
+      "fired_rules": [
+        "OVERSPEED"
+      ],
+      "name": "Overspeed",
+      "open_at_end": [],
+      "passed": true,
+      "scenario_id": "S06",
+      "scenario_type": "speed",
+      "seed": 6,
+      "simulator_version": "1.0.0"
+    },
+    {
+      "data_label": "synthetic",
+      "events": [
+        {
+          "acknowledged_at_s": null,
+          "data_label": "synthetic",
+          "detected_at_s": 40.0,
+          "event_id": "S07-0001",
+          "evidence": {
+            "heartbeat_age_s": 11.0,
+            "stale_after_s": 10.0
+          },
+          "last_seen_at_s": 90.0,
+          "message": "Train T1 telemetry is 11 s old; position uncertain",
+          "ml_annotation": {},
+          "resolved_at_s": null,
+          "rule_id": "STALE_TELEMETRY",
+          "scenario_id": "S07",
+          "section_id": null,
+          "severity": "medium",
+          "signal_id": null,
+          "status": "open",
+          "train_ids": [
+            "T1"
+          ]
+        }
+      ],
+      "expected_open_at_end": [
+        "STALE_TELEMETRY"
+      ],
+      "expected_rules": [
+        "STALE_TELEMETRY"
+      ],
+      "fired_rules": [
+        "STALE_TELEMETRY"
+      ],
+      "name": "Stale telemetry",
+      "open_at_end": [
+        "STALE_TELEMETRY"
+      ],
+      "passed": true,
+      "scenario_id": "S07",
+      "scenario_type": "telemetry",
+      "seed": 7,
+      "simulator_version": "1.0.0"
+    },
+    {
+      "data_label": "synthetic",
+      "events": [
+        {
+          "acknowledged_at_s": null,
+          "data_label": "synthetic",
+          "detected_at_s": 100.0,
+          "event_id": "S08-0001",
+          "evidence": {
+            "track_circuit_occupied": "False"
+          },
+          "last_seen_at_s": 159.0,
+          "message": "Data-integrity conflict in block B004: train reported there but track circuit clear",
+          "ml_annotation": {},
+          "resolved_at_s": 160.0,
+          "rule_id": "OCC_MISMATCH",
+          "scenario_id": "S08",
+          "section_id": "B004",
+          "severity": "high",
+          "signal_id": null,
+          "status": "resolved",
+          "train_ids": [
+            "T1"
+          ]
+        }
+      ],
+      "expected_open_at_end": [],
+      "expected_rules": [
+        "OCC_MISMATCH"
+      ],
+      "fired_rules": [
+        "OCC_MISMATCH"
+      ],
+      "name": "Occupancy mismatch",
+      "open_at_end": [],
+      "passed": true,
+      "scenario_id": "S08",
+      "scenario_type": "data_integrity",
+      "seed": 8,
+      "simulator_version": "1.0.0"
+    },
+    {
+      "data_label": "synthetic",
+      "events": [
+        {
+          "acknowledged_at_s": null,
+          "data_label": "synthetic",
+          "detected_at_s": 0.0,
+          "event_id": "S09-0001",
+          "evidence": {},
+          "last_seen_at_s": 60.0,
+          "message": "Conflicting simulated authorities for T1 and T2",
+          "ml_annotation": {},
+          "resolved_at_s": null,
+          "rule_id": "AUTH_CONFLICT",
+          "scenario_id": "S09",
+          "section_id": null,
+          "severity": "high",
+          "signal_id": null,
+          "status": "open",
+          "train_ids": [
+            "T1",
+            "T2"
+          ]
+        },
+        {
+          "acknowledged_at_s": null,
+          "data_label": "synthetic",
+          "detected_at_s": 21.0,
+          "event_id": "S09-0002",
+          "evidence": {
+            "closing_speed_mps": 60.0,
+            "combined_stopping_distance_m": 1585.714286,
+            "gap_m": 10740.0,
+            "head_on_ttc_s": 180.0,
+            "ttc_s": 179.0
+          },
+          "last_seen_at_s": 60.0,
+          "message": "Simulated head-on approach: T1 and T2 10740 m apart",
+          "ml_annotation": {},
+          "resolved_at_s": null,
+          "rule_id": "HEAD_ON_CLOSING",
+          "scenario_id": "S09",
+          "section_id": null,
+          "severity": "critical",
+          "signal_id": null,
+          "status": "open",
+          "train_ids": [
+            "T1",
+            "T2"
+          ]
+        }
+      ],
+      "expected_open_at_end": [
+        "AUTH_CONFLICT",
+        "HEAD_ON_CLOSING"
+      ],
+      "expected_rules": [
+        "AUTH_CONFLICT",
+        "HEAD_ON_CLOSING"
+      ],
+      "fired_rules": [
+        "AUTH_CONFLICT",
+        "HEAD_ON_CLOSING"
+      ],
+      "name": "Head-on approach",
+      "open_at_end": [
+        "AUTH_CONFLICT",
+        "HEAD_ON_CLOSING"
+      ],
+      "passed": true,
+      "scenario_id": "S09",
+      "scenario_type": "head_on",
+      "seed": 9,
+      "simulator_version": "1.0.0"
+    },
+    {
+      "data_label": "synthetic",
+      "events": [
+        {
+          "acknowledged_at_s": null,
+          "data_label": "synthetic",
+          "detected_at_s": 61.0,
+          "event_id": "S10-0001",
+          "evidence": {
+            "braking_decel_mps2": 0.7,
+            "follower_stopping_distance_m": 571.428571,
+            "gap_m": 1785.0,
+            "margin_m": 1213.571429,
+            "min_separation_margin_m": 200.0,
+            "reaction_time_s": 5.0,
+            "ttc_s": 119.0,
+            "ttc_warning_s": 120.0
+          },
+          "last_seen_at_s": 73.0,
+          "message": "Simulated separation warning: T1 is 1785 m behind T2",
+          "ml_annotation": {},
+          "resolved_at_s": 74.0,
+          "rule_id": "SEPARATION_WARNING",
+          "scenario_id": "S10",
+          "section_id": null,
+          "severity": "high",
+          "signal_id": null,
+          "status": "resolved",
+          "train_ids": [
+            "T1",
+            "T2"
+          ]
+        }
+      ],
+      "expected_open_at_end": [],
+      "expected_rules": [
+        "SEPARATION_WARNING"
+      ],
+      "fired_rules": [
+        "SEPARATION_WARNING"
+      ],
+      "name": "Recovery",
+      "open_at_end": [],
+      "passed": true,
+      "scenario_id": "S10",
+      "scenario_type": "recovery",
+      "seed": 10,
+      "simulator_version": "1.0.0"
+    }
+  ],
+  "simulator_version": "1.0.0"
+}

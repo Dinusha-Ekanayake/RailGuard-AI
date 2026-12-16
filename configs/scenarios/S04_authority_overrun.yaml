@@ -1,0 +1,15 @@
+scenario_id: S04
+name: Authority overrun
+scenario_type: authority
+description: T1 keeps running at 15 m/s past the end of its simulated movement authority at 3000 m.
+seed: 4
+duration_s: 120
+line:
+  n_sections: 20
+  section_length_m: 1000
+  default_speed_mps: 30
+trains:
+  - {train_id: T1, position_m: 2000, speed_mps: 15, direction: up, train_length_m: 200, authority_limit_m: 3000}
+expected:
+  rules: [AUTH_OVERRUN]
+  open_at_end: [AUTH_OVERRUN]

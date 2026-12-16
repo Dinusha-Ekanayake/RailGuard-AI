@@ -2,6 +2,15 @@
 
 Newest entry at the top. Each entry records what was done, the decisions made and what comes next.
 
+## 2026-12-16: Spec 005 implemented (simulator and rule engine)
+**Done**
+- T-005-01 to T-005-09: simulator objects, scenario schema, fixed-step simulator with telemetry, track circuits and automatic signals, ten rule checks, rule engine with lifecycle (open, resolved, acknowledged, history kept), ML annotation boundary, scenarios S01 to S10 and `scripts/run_scenarios.py`.
+- All ten scenarios match their stored expected rule sets; report in `docs/simulation/scenario-report.json`.
+
+**Decisions** (ADR-0003): closed train span against half-open blocks; events apply after integration; rules read reported state; stale spans widen by max line speed times age; signal passes latch until acknowledged.
+
+**Next:** spec 003 (track vibration), spec 004 (FRA Form 54).
+
 ## 2026-11-03: Spec 002 implemented and EXP-002 run (MetroPT-3 baselines)
 **Done**
 - T-002-01 to T-002-12: experiment config loader, synthetic test frame, trailing window features (60 s, 5 min, 15 min, 60 min on a 60 s grid), chronological split and fit mask, E0 robust z-score, E1 Isolation Forest, alert episodes, event metrics, threshold selection, experiment runner and `scripts/run_exp002.py`.

@@ -1,0 +1,17 @@
+scenario_id: S08
+name: Occupancy mismatch
+scenario_type: data_integrity
+description: The track circuit of block B004 is stuck clear, so it disagrees with T1's reported position.
+seed: 8
+duration_s: 180
+line:
+  n_sections: 20
+  section_length_m: 1000
+  default_speed_mps: 30
+trains:
+  - {train_id: T1, position_m: 2000, speed_mps: 20, direction: up, train_length_m: 200, authority_limit_m: 12000}
+events:
+  - {kind: track_circuit_fault, at_s: 0, section_id: B004, occupied: false}
+expected:
+  rules: [OCC_MISMATCH]
+  open_at_end: []

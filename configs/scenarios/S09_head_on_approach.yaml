@@ -1,0 +1,18 @@
+scenario_id: S09
+name: Head-on approach
+scenario_type: head_on
+description: >-
+  T1 (up) and T2 (down) approach each other at 30 m/s on the single line, with simulated
+  authorities that overlap between 9000 m and 11000 m.
+seed: 9
+duration_s: 60
+line:
+  n_sections: 20
+  section_length_m: 1000
+  default_speed_mps: 30
+trains:
+  - {train_id: T1, position_m: 4000, speed_mps: 30, direction: up, train_length_m: 200, authority_limit_m: 11000}
+  - {train_id: T2, position_m: 16000, speed_mps: 30, direction: down, train_length_m: 200, authority_limit_m: 9000}
+expected:
+  rules: [AUTH_CONFLICT, HEAD_ON_CLOSING]
+  open_at_end: [AUTH_CONFLICT, HEAD_ON_CLOSING]
