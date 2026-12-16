@@ -2,6 +2,14 @@
 
 Newest entry at the top. Each entry records what was done, the decisions made and what comes next.
 
+## 2026-12-16: Spec 004 implemented (FRA Form 54)
+**Done**
+- T-004-01 to T-004-07: alias resolver, loader with field roles, report-to-accident grain, descriptive summaries, CLI with Parquet extract, slow real-data test, dataset card.
+
+**Decisions:** report key railroad-number-year; connected components over Other and Maintenance Railroad references; damage summed and casualties maxed per accident; place-and-time matching opt-in; counts only, never rates.
+
+**Next:** run `python -m scripts.run_fra_analysis` on the real file; spec 006 (backend API).
+
 ## 2026-12-16: Spec 003 implemented (track vibration)
 **Done**
 - T-003-01 to T-003-08: alias-based loader, quality report, windowed features, GPS alignment, stability metrics, experiment runner, CLI and slow real-data test.
