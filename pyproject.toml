@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = { text = "MIT" }
 authors = [{ name = "Dinusha Ekanayake" }]
-# Phase-specific deps (FastAPI, SQLAlchemy, MLflow, ...) are added when their phase begins.
+# Phase-specific deps are added when their phase begins.
 dependencies = [
     "pandas>=2.2",
     "numpy>=1.26",
@@ -19,6 +19,9 @@ dependencies = [
     "pyarrow>=16",
     "pydantic>=2.7",
     "pyyaml>=6",
+    "fastapi>=0.115",
+    "sqlalchemy>=2.0.30",
+    "uvicorn[standard]>=0.30",
 ]
 
 [project.optional-dependencies]
@@ -30,7 +33,9 @@ dev = [
     "pre-commit>=3.7",
     "types-PyYAML>=6",
     "pandas-stubs>=2.2",
+    "httpx2>=2.18",
 ]
+postgres = ["psycopg[binary]>=3.2"]
 analysis = [
     "matplotlib>=3.9",
     "seaborn>=0.13",

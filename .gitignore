@@ -54,3 +54,7 @@ Thumbs.db
 .sdd/
 docs/experiments/*/scores.csv
 docs/experiments/*/quality.json
+
+# Local API database
+*.db
+*.db-journal
