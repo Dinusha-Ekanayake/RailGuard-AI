@@ -56,3 +56,28 @@ jobs:
         run: .venv/bin/mypy
       - name: Pytest (fast tests only)
         run: .venv/bin/pytest -m "not slow" --cov --cov-report=xml
+
+  dashboard:
+    name: Dashboard type-check, test, build
+    runs-on: ubuntu-latest
+    needs: guard
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Type-check
+        run: npm run typecheck
+      - name: Test
+        run: npm test
+      - name: Build
+        run: npm run build

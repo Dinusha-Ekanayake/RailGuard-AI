@@ -2,6 +2,15 @@
 
 Newest entry at the top. Each entry records what was done, the decisions made and what comes next.
 
+## 2026-12-16: Spec 007 implemented (dashboard)
+**Done**
+- T-007-01 to T-007-10: Next.js app with seven pages, API client and hooks, SVG charts and line diagram, alert actions, evidence links, recorded API fixtures with a stale check, wording scan over the dashboard, CI job, ADR-0005 and the dashboard guide.
+- 30 Vitest tests; `next build` passes; every page renders against responses recorded from the real API.
+
+**Decisions** (ADR-0005): client components only; no chart library; page tests replay recorded API responses; evidence links built from ids already in each alert's detail.
+
+**Next:** spec 008 (Docker Compose, MLflow tracking, CI).
+
 ## 2026-12-16: Spec 006 implemented (backend API)
 **Done**
 - T-006-01 to T-006-08: settings, tables and sessions, repositories and schemas, simulator service with run endpoint and WebSocket replay, read endpoints for equipment, track, incidents, models and alerts, alert lifecycle, ingest service and seeder (real and demo), EXP-002 score export, ADR-0004 and the API guide.

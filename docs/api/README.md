@@ -65,3 +65,6 @@ Lists that can grow return `{items, total, limit, offset}`.
 - Equipment and track records are **anomaly episodes**: windows whose unsupervised score passed the model's frozen threshold, merged when close together. They are not diagnosed faults or inspected defects.
 - Simulator events are simulated rule conflicts in a synthetic model.
 - Reseeding with `--reset` rebuilds the database and clears alert acknowledgements (ADR-0004).
+
+## Dashboard fixtures
+The dashboard tests replay responses recorded from this API on demo data. After changing a response schema, run `python -m scripts.export_api_fixtures` and commit `frontend/src/__tests__/fixtures/api.json`; `tests/test_api_fixtures.py` fails until you do.

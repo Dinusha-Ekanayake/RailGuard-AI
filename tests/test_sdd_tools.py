@@ -255,6 +255,15 @@ def test_wording_scan_passes_on_clean_tree(tmp_path: Path) -> None:
     assert scan_wording(tmp_path).ok
 
 
+def test_wording_scan_covers_the_dashboard(tmp_path: Path) -> None:
+    ui = tmp_path / "frontend" / "src"
+    ui.mkdir(parents=True)
+    (ui / "Card.tsx").write_text("export const t = <p>Collision prevented</p>;\n")
+    result = scan_wording(tmp_path)
+    assert not result.ok
+    assert result.detail[0].startswith("frontend/src/Card.tsx:1:")
+
+
 def test_signature_ignores_line_numbers_and_timings() -> None:
     a = [StepResult("mypy", False, ("src/x.py:10: error: bad",))]
     b = [StepResult("mypy", False, ("src/x.py:12: error: bad",))]
