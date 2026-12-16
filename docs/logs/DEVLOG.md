@@ -2,6 +2,15 @@
 
 Newest entry at the top. Each entry records what was done, the decisions made and what comes next.
 
+## 2026-12-16: Spec 006 implemented (backend API)
+**Done**
+- T-006-01 to T-006-08: settings, tables and sessions, repositories and schemas, simulator service with run endpoint and WebSocket replay, read endpoints for equipment, track, incidents, models and alerts, alert lifecycle, ingest service and seeder (real and demo), EXP-002 score export, ADR-0004 and the API guide.
+- An end-to-end test runs the EXP-002, EXP-003 and FRA CLIs on synthetic inputs, seeds in real mode and reads everything back through the API.
+
+**Decisions** (ADR-0004): SQLite by default, Postgres by URL; `create_all` instead of migrations because the database is rebuilt from pipeline outputs; anomalies stored as episodes at frozen thresholds; `data_label` on every source table; a notice header on every response.
+
+**Next:** spec 007 (dashboard).
+
 ## 2026-12-16: Spec 004 implemented (FRA Form 54)
 **Done**
 - T-004-01 to T-004-07: alias resolver, loader with field roles, report-to-accident grain, descriptive summaries, CLI with Parquet extract, slow real-data test, dataset card.
