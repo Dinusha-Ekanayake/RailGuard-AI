@@ -62,3 +62,5 @@ docs/experiments/*/quality.json
 # Next.js
 next-env.d.ts
 *.tsbuildinfo
+mlartifacts/
+mlflow.db

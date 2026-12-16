@@ -243,6 +243,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--sha256", required=True, help="expected dataset SHA-256 (mandatory)")
+    parser.add_argument("--mlflow-uri", help="also log the outputs to this MLflow tracking URI")
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(message)s")
@@ -270,6 +271,10 @@ def main(argv: list[str] | None = None) -> None:
     for name, text in outputs.items():
         (args.out / name).write_text(text, encoding="utf-8", newline="\n")
     write_scores(result, args.out / "scores.csv")
+    if args.mlflow_uri:
+        from railguard.tracking import CARDS, log_experiment
+
+        log_experiment(args.out, CARDS["exp002"], tracking_uri=args.mlflow_uri)
 
 
 def write_scores(result: ExperimentResult, path: Path) -> None:
