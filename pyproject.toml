@@ -36,6 +36,7 @@ dev = [
     "httpx2>=2.18",
 ]
 postgres = ["psycopg[binary]>=3.2"]
+mlops = ["mlflow>=3.1"]
 analysis = [
     "matplotlib>=3.9",
     "seaborn>=0.13",

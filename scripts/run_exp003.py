@@ -117,6 +117,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--data", help="override the dataset path from the config")
     parser.add_argument("--out", default="docs/experiments/exp003")
     parser.add_argument("--no-checksum", action="store_true", help="skip the SHA-256 check")
+    parser.add_argument("--mlflow-uri", help="also log the outputs to this MLflow tracking URI")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     config = load_track_experiment_config(args.config)
@@ -132,6 +133,10 @@ def main(argv: list[str] | None = None) -> int:
     result = run_track_experiment(df, cmap, config)
     write_outputs(result, config, Path(args.out), time.monotonic() - start, meta.sha256)
     print(results_markdown(result))
+    if args.mlflow_uri:
+        from railguard.tracking import CARDS, log_experiment
+
+        log_experiment(Path(args.out), CARDS["exp003"], tracking_uri=args.mlflow_uri)
     return 0
 
 

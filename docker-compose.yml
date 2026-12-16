@@ -1,0 +1,79 @@
+# RailGuard AI local stack (research prototype; not an operational railway system).
+#
+#   docker compose up --build                     # Postgres, API on :8000, dashboard on :3000
+#   docker compose --profile demo up --build      # same, after loading synthetic demo data
+#   docker compose --profile mlops up -d mlflow   # MLflow tracking server on :5000
+#
+# Settings come from .env (copy .env.example). Defaults are for a laptop only.
+
+name: railguard
+
+x-api-env: &api-env
+  RAILGUARD_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-railguard}:${POSTGRES_PASSWORD:-railguard}@db:5432/${POSTGRES_DB:-railguard}
+  RAILGUARD_CORS_ORIGINS: ${RAILGUARD_CORS_ORIGINS:-http://localhost:3000}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-railguard}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-railguard}
+      POSTGRES_DB: ${POSTGRES_DB:-railguard}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # One-shot loader: synthetic demo records plus every simulator scenario.
+  seed:
+    profiles: ["demo"]
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    environment: *api-env
+    command: ["python", "-m", "scripts.seed_db", "--reset", "--demo"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    environment: *api-env
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      seed:
+        condition: service_completed_successfully
+        required: false
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    ports:
+      - "${DASHBOARD_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  mlflow:
+    profiles: ["mlops"]
+    build:
+      context: .
+      dockerfile: docker/mlflow.Dockerfile
+    ports:
+      - "${MLFLOW_PORT:-5000}:5000"
+    volumes:
+      - mlflow:/mlflow
+
+volumes:
+  pgdata:
+  mlflow:

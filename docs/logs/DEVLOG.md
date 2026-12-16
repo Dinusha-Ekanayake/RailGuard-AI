@@ -2,6 +2,15 @@
 
 Newest entry at the top. Each entry records what was done, the decisions made and what comes next.
 
+## 2026-12-16: Spec 008 implemented (Docker, MLflow, CI)
+**Done**
+- T-008-01 to T-008-08: API, dashboard and MLflow images; Compose stack with Postgres and `demo` and `mlops` profiles; MLflow logging of runner outputs; CI stack job.
+- Demo stack checked by hand on Postgres: seeder loaded every table, API endpoints and all dashboard pages answered, a scenario run stored; the MLflow server accepted a logged EXP-002 run.
+
+**Decisions** (ADR-0006): one image for API and seeder; MLflow pinned and built locally; tracking reads output folders so pipelines stay MLflow-free; telemetry off.
+
+**Next:** spec 009 (end-to-end tests, README, demo script, release).
+
 ## 2026-12-16: Spec 007 implemented (dashboard)
 **Done**
 - T-007-01 to T-007-10: Next.js app with seven pages, API client and hooks, SVG charts and line diagram, alert actions, evidence links, recorded API fixtures with a stale check, wording scan over the dashboard, CI job, ADR-0005 and the dashboard guide.
