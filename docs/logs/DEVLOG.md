@@ -2,6 +2,15 @@
 
 Newest entry at the top. Each entry records what was done, the decisions made and what comes next.
 
+## 2026-12-16: Spec 009 implemented (final validation, v1.0.0)
+**Done**
+- T-009-01 to T-009-07: end-to-end trace tests for equipment, track and rule alerts; architecture overview, final report, limitations and demo script; README rewritten; version 1.0.0; release to `main`.
+- 346 Python tests (plus 4 slow real-data tests run by hand) and 30 dashboard tests pass.
+
+**Decisions:** the release goes out with EXP-003 and the FRA analysis built and tested on synthetic data; their real-data runs are documented and left for the owner's machine.
+
+**Next:** run EXP-003 and the FRA analysis on the full files and add their results to the report.
+
 ## 2026-12-16: Spec 008 implemented (Docker, MLflow, CI)
 **Done**
 - T-008-01 to T-008-08: API, dashboard and MLflow images; Compose stack with Postgres and `demo` and `mlops` profiles; MLflow logging of runner outputs; CI stack job.
