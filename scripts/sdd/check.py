@@ -12,8 +12,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 MAX_DETAIL_LINES = 25
-SCAN_DIRS = ("src", "scripts", "configs", "docs/experiments")
-SCAN_SUFFIXES = (".py", ".md", ".yaml", ".yml", ".json", ".ipynb")
+SCAN_DIRS = ("src", "scripts", "configs", "docs/experiments", "frontend/src")
+SCAN_SUFFIXES = (".py", ".md", ".yaml", ".yml", ".json", ".ipynb", ".ts", ".tsx")
 ALLOW_MARKER = "sdd: allow-wording"
 # Wording that overstates what the system knows (CLAUDE.md safety boundary, REQ-002-07).
 BANNED = re.compile(

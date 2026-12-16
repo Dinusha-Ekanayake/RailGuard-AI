@@ -58,3 +58,7 @@ docs/experiments/*/quality.json
 # Local API database
 *.db
 *.db-journal
+
+# Next.js
+next-env.d.ts
+*.tsbuildinfo
