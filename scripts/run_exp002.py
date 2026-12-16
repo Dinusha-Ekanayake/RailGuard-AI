@@ -2,7 +2,8 @@
 
 Writes ``metrics.json`` (deterministic), ``run_info.json`` (provenance and run time),
 ``results.md`` (event counts per model, variant and split) and, when matplotlib is
-installed, ``plots/``.
+installed, ``plots/``. ``scores.csv`` (per-window scores for the database seeder) is
+gitignored.
 """
 
 import argparse
@@ -268,6 +269,22 @@ def main(argv: list[str] | None = None) -> None:
     }
     for name, text in outputs.items():
         (args.out / name).write_text(text, encoding="utf-8", newline="\n")
+    write_scores(result, args.out / "scores.csv")
+
+
+def write_scores(result: ExperimentResult, path: Path) -> None:
+    """Per-window validation and test scores, for the database seeder (gitignored)."""
+    frames = []
+    for (model, variant), scored in result.scores.items():
+        frame = scored[["score", "segment_id", "split"]].copy()
+        frame.insert(0, "variant", variant)
+        frame.insert(0, "model", model)
+        frames.append(frame)
+    if not frames:
+        return
+    table = pd.concat(frames)
+    table.index.name = "timestamp"
+    table.to_csv(path, float_format="%.6g")
 
 
 if __name__ == "__main__":
