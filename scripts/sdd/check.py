@@ -1,7 +1,7 @@
 """One compact quality gate: lint, format, types, fast tests with coverage, safety wording.
 
-Prints a short summary instead of full tool output and a failure signature, so the
-orchestrator can spot the same failure coming back.
+Prints a short summary instead of full tool output, plus a failure signature that stays
+the same when the same failure comes back.
 """
 
 import hashlib
@@ -15,7 +15,7 @@ MAX_DETAIL_LINES = 25
 SCAN_DIRS = ("src", "scripts", "configs", "docs/experiments", "frontend/src")
 SCAN_SUFFIXES = (".py", ".md", ".yaml", ".yml", ".json", ".ipynb", ".ts", ".tsx")
 ALLOW_MARKER = "sdd: allow-wording"
-# Wording that overstates what the system knows (CLAUDE.md safety boundary, REQ-002-07).
+# Wording that overstates what the system knows (safety boundary in CONTRIBUTING.md, REQ-002-07).
 BANNED = re.compile(
     r"failure[s]? predicted|predict(?:s|ed)? (?:a )?failure|defect[s]? confirmed|"
     r"confirm(?:s|ed)? (?:a )?defect|collision[s]? prevented|prevent(?:s|ed)? (?:a )?collision|"

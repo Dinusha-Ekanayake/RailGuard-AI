@@ -86,7 +86,7 @@ Add `--mlflow-uri http://localhost:5000` to the EXP-002 and EXP-003 runners to r
 
 - [Master document](docs/RailGuard_AI_Project_Master_Document.docx): the source of truth, with [errata](docs/master-doc-errata.md)
 - [Architecture](docs/architecture/README.md) · [Final report](docs/report.md) · [Limitations](docs/limitations.md) · [Demo script](docs/demo-script.md)
-- [AGENTS.md](AGENTS.md): workflow, branches, conventions
+- [CONTRIBUTING.md](CONTRIBUTING.md): workflow, branches, conventions
 - [specs/](specs/): spec-driven phase specs
 - [DEVLOG](docs/logs/DEVLOG.md) · [CHANGELOG](CHANGELOG.md) · [Decisions](docs/decisions/) · [Risks](docs/risk-register.md)
 

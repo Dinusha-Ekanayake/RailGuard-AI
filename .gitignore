@@ -28,9 +28,6 @@ models/artifacts/
 *.pkl
 *.joblib
 
-# Knowledge graph (rebuilt locally via `graphify hook install`)
-graphify-out/
-
 # Env / secrets
 .env
 .env.*
@@ -46,12 +43,6 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Claude Code local state
-.claude/settings.local.json
-*.graphify-bak
-
-# SDD run state and briefs (local)
-.sdd/
 docs/experiments/*/scores.csv
 docs/experiments/*/quality.json
 
