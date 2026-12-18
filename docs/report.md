@@ -84,7 +84,7 @@ All ten scenarios produce exactly their expected rules and open alerts ([scenari
 
 - 346 Python tests (plus 4 slow real-data tests run by hand) and 30 dashboard tests; Python coverage about 98%.
 - `tests/test_end_to_end.py` traces every alert source through the API to the record that raised it.
-- CI runs lint, types, tests, a dashboard build, a repository hygiene check and a Docker stack smoke test on every push.
+- CI runs lint, types, tests, a dashboard build, a dependency audit (pip-audit and npm audit), a repository hygiene check and a Docker stack smoke test on every push.
 
 ## 5. Limitations
 
