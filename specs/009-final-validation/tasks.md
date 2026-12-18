@@ -8,4 +8,4 @@
 | T-009-04 | Demo script | checked against the dashboard | low | [x] |
 | T-009-05 | README rewrite | review | low | [x] |
 | T-009-06 | Version 1.0.0, fixtures regenerated, CHANGELOG release section | fixture stale check | low | [x] |
-| T-009-07 | Release PR to `main`, tag `v1.0.0` | CI | low | [x] |
+| T-009-07 | Release PR to `main`, tag `v1.0.0` | CI | low | [x] merged; tag left to the owner |

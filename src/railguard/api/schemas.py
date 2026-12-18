@@ -110,7 +110,22 @@ class TrackAnomalyOut(_Out):
     chainage_m: float | None
     location_confidence: str
     model_version_id: int
+    segment_id: int | None = None
     data_label: str
+
+
+class TrackSegmentOut(BaseModel):
+    id: int
+    route_id: str
+    segment_key: str
+    start_chainage_m: float
+    end_chainage_m: float
+    lat: float | None
+    lon: float | None
+    location_note: str | None
+    data_label: str
+    anomalies: int
+    max_score_ratio: float
 
 
 class TrackSummaryOut(BaseModel):
@@ -244,6 +259,28 @@ class ModelVersionOut(_Out):
     limitations: str | None
     data_label: str
     predictions: int = 0
+
+
+class ScoreBinOut(BaseModel):
+    lower: float
+    upper: float
+    count: int
+
+
+class ScorePeriodOut(BaseModel):
+    period: str
+    episodes: int
+    median_ratio: float
+    max_ratio: float
+
+
+class ScoreDistributionOut(BaseModel):
+    model_version_id: int
+    episodes: int
+    period: str
+    bins: list[ScoreBinOut]
+    by_period: list[ScorePeriodOut]
+    notice: str
 
 
 class RunRequest(BaseModel):

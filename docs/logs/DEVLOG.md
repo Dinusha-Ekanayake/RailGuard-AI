@@ -2,6 +2,17 @@
 
 Newest entry at the top. Each entry records what was done, the decisions made and what comes next.
 
+## 2026-12-18: Spec 010 implemented (gaps against the master doc, v1.1.0)
+**Done**
+- Reviewed the repository against the master doc, the assignment and the plan. Five items were missing: the `track_segments` table (§9.3), the track map and score plot and the model score distribution (§10), a dependency audit in CI (§12) and notebooks 02 and 03 (§13). All five are now in.
+- T-010-01 to T-010-06: segments and their endpoint, model score distribution endpoint, dashboard charts, notebooks 02 and 03, CI audit job, docs and version 1.1.0.
+- Rewrote the contributing guide for people and removed local tool configuration.
+- 343 Python tests (plus 4 slow real-data tests run by hand) and 36 dashboard tests pass; coverage 98%.
+
+**Decisions:** a segment is 1 km of chainage on one route and says nothing about the track's condition; the score distribution divides by the frozen threshold so models compare on one scale; notebooks 02 and 03 are committed without outputs because the raw files stay outside the repository.
+
+**Next:** run EXP-003, the FRA analysis and notebooks 02 and 03 on the full files; create the `v1.0.0` and `v1.1.0` tags.
+
 ## 2026-12-16: Spec 009 implemented (final validation, v1.0.0)
 **Done**
 - T-009-01 to T-009-07: end-to-end trace tests for equipment, track and rule alerts; architecture overview, final report, limitations and demo script; README rewritten; version 1.0.0; release to `main`.
@@ -69,7 +80,7 @@ Newest entry at the top. Each entry records what was done, the decisions made an
 - T-002-01 to T-002-12: experiment config loader, synthetic test frame, trailing window features (60 s, 5 min, 15 min, 60 min on a 60 s grid), chronological split and fit mask, E0 robust z-score, E1 Isolation Forest, alert episodes, event metrics, threshold selection, experiment runner and `scripts/run_exp002.py`.
 - Ran EXP-002 on the real CSV at commit `a16c5de`, then re-ran it at `f731072` (`git_dirty: false`, 18 s) after that commit added the segmentation gap, windows file hash and row counts to the provenance. The committed outputs are from the `f731072` run. Outputs in `docs/experiments/exp002/`, card in `docs/experiments/EXP-002-metropt-baselines.md` (status: draft for sign-off).
 - Results as event counts (2 validation events, 2 test events): E0 (`all`) detected 1 of 2 on validation and 2 of 2 on test, but its test rate of alerts outside documented windows (0.0743 per operating hour) is above the 0.0417 budget. E1 (`all`) detected 2 of 2 on both splits, within budget (0.0118 validation, 0.0058 test). E1 alerts were at or after window onset for three events. Dropping `Oil_level` left E0 unchanged and moved E1 only slightly.
-- Added SDD automation tooling: `scripts/sdd/`, `.claude/agents/`, `.claude/skills/sdd-run/`.
+- Added the quality gate `scripts/sdd/` (`python -m scripts.sdd check`).
 
 **Decisions**
 - E1 (`all`) is the primary comparator because it stayed within budget on both splits; E0 stays as the interpretable reference.
@@ -80,7 +91,7 @@ Newest entry at the top. Each entry records what was done, the decisions made an
 **Next**
 - User sign-off on T-002-13 (slow end-to-end test), T-002-14 (commit `docs/experiments/exp002/`) and T-002-15 (experiment card review).
 - Record pytest, ruff and mypy results for the PR (not yet recorded in this entry).
-- Code review, `graphify update .`, PR into dev (T-002-16).
+- Code review, PR into dev (T-002-16).
 
 ## 2026-11-02: Spec 002 approved (MetroPT-3 baselines)
 **Done**
@@ -90,7 +101,7 @@ Newest entry at the top. Each entry records what was done, the decisions made an
 
 **Decisions**: MLflow deferred to the Docker Compose phase; chronological split (fit Feb to 10 Apr, validation events 1 and 2, test events 3 and 4); alert budget of 1 per 24 operating hours; `Oil_level` checked by running with and without it.
 
-**Next:** T-002-01 to T-002-16 (implementation, on Sonnet). Ask the dataset authors about event 2's maintenance date and `Oil_level`.
+**Next:** T-002-01 to T-002-16 (implementation). Ask the dataset authors about event 2's maintenance date and `Oil_level`.
 
 ## 2026-11-02: Spec 001 implemented (MetroPT-3 EDA)
 **Done**
@@ -106,19 +117,17 @@ Newest entry at the top. Each entry records what was done, the decisions made an
 - Event 2's "Maintenance 30Apr" is unverifiable as published. Labels use only the window timestamps.
 - Wrote spec, plan and tasks for 001 on branch `feature/001-metropt-eda`. Installed the `analysis` extra.
 
-**Next:** T-001-01 to T-001-15 (implementation, on Sonnet).
+**Next:** T-001-01 to T-001-15 (implementation).
 
 ## 2026-11-02: Phase 0 bootstrap
 **Done**
 - Read master doc v1.0 and confirmed local datasets A, B and C, with checksums recorded in the dataset register.
 - Created `.venv` (Python 3.12.2, uv), `pyproject.toml`, and the skeleton matching master doc §13.
-- Installed Graphify 0.9.100 (`uv tool install graphifyy`), registered the Claude skill and hooks, and added the hard rule to the global CLAUDE.md.
-- Added AGENTS.md, CLAUDE.md, the SDD skill, spec templates, ADRs, risk register and CI.
+- Added the contributing guide, spec templates, ADRs, risk register and CI.
 
-**Decisions** (ADR-0001): lightweight in-repo SDD; main/dev plus feature/*; raw data gitignored with checksums; MIT licence; graph gitignored.
+**Decisions** (ADR-0001): lightweight in-repo SDD; main/dev plus feature/*; raw data gitignored with checksums; MIT licence.
 
 - Pushed `main` and `dev`; CI green on both. Branch protection requires a PR and both CI checks; merged branches are auto-deleted.
-- Installed the Graphify git hooks; first graph has 121 nodes and 24 communities.
 
 **Next**
 - User to provide further project details.

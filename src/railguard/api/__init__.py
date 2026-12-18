@@ -5,4 +5,4 @@ Layers: ``routes`` (HTTP only) -> ``services`` (logic, simulator and ingestion) 
 ``data_label`` of ``real`` or ``synthetic``. Nothing here is an operational interface.
 """
 
-API_VERSION = "1.0.0"
+API_VERSION = "1.1.0"

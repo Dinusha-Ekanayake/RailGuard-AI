@@ -27,15 +27,15 @@ jobs:
           if [ -n "$big" ]; then echo "Large files committed:"; echo "$big"; exit 1; fi
           if git ls-files | grep -E '^datasets/(raw|processed)/' | grep -v '.gitkeep$'; then
             echo "Data files must not be committed"; exit 1; fi
-      - name: Reject AI attribution in commit messages
+      - name: Reject attribution trailers in commit messages
         if: github.event_name == 'pull_request'
         run: |
           range="origin/${{ github.base_ref }}..${{ github.event.pull_request.head.sha }}"
           count=$(git rev-list --count "$range")
           echo "Scanning $count commit(s) in $range"
           if [ "$count" -eq 0 ]; then echo "No commits found in range"; exit 1; fi
-          if git log --format=%B "$range" | grep -iE 'co-authored-by:.*(claude|anthropic)|generated with claude'; then
-            echo "AI attribution found in commit messages"; exit 1; fi
+          if git log --format=%B "$range" | grep -iE '^co-authored-by:|^generated (with|by) '; then
+            echo "Attribution trailer found in commit messages"; exit 1; fi
 
   test:
     name: Lint, type-check, test
@@ -83,6 +83,27 @@ jobs:
         run: npm test
       - name: Build
         run: npm run build
+
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    needs: guard
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Python packages (pip-audit)
+        run: |
+          uv venv .venv
+          uv pip install -e ".[dev,mlops]" pip-audit
+          .venv/bin/pip-audit --skip-editable --progress-spinner off
+      - name: Dashboard runtime packages (npm audit, high and above)
+        working-directory: frontend
+        run: npm audit --omit=dev --audit-level=high
 
   stack:
     name: Docker stack smoke test

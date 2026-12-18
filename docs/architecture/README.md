@@ -39,7 +39,7 @@ flowchart LR
 | Track pipeline | `src/railguard/track`; `scripts/run_exp003.py` | Alias-based loader, 1, 2 and 5 s features, GPS chainage with a location confidence, stability checks | spec 003 |
 | Accident analysis | `src/railguard/fra`; `scripts/run_fra_analysis.py` | Merges linked reports into accidents, separates context from post-event fields, counts only | spec 004 |
 | Simulator and rules | `src/railguard/simulator`, `safety_rules`; `configs/scenarios`, `configs/safety_rules.yaml` | Ten scenarios, ten rules, alert lifecycle; expected outcomes stored and checked in CI | ADR-0003 |
-| API and database | `src/railguard/api`; `scripts/seed_db.py` | SQLAlchemy tables with a `data_label` on every source table, read endpoints, alert lifecycle, simulator runs and replay | ADR-0004 |
+| API and database | `src/railguard/api`; `scripts/seed_db.py` | SQLAlchemy tables with a `data_label` on every source table (including `track_segments`, 1 km bands of chainage), read endpoints, alert lifecycle, simulator runs and replay | ADR-0004 |
 | Dashboard | `frontend/` | Seven pages; every alert links to the record that raised it | ADR-0005 |
 | Deployment and tracking | `docker-compose.yml`, `docker/`, `src/railguard/tracking.py` | Postgres stack with `demo` and `mlops` profiles; experiment outputs logged to MLflow | ADR-0006 |
 

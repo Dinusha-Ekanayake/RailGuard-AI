@@ -95,6 +95,23 @@ class ModelPrediction(Base):
     data_label: Mapped[str] = mapped_column(String(16), default=REAL)
 
 
+class TrackSegment(Base):
+    """A fixed chainage band of one route. It groups anomalies by place; it says nothing
+    about the condition of the track."""
+
+    __tablename__ = "track_segments"
+    __table_args__ = (UniqueConstraint("route_id", "segment_key"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    route_id: Mapped[str] = mapped_column(String(80))
+    segment_key: Mapped[str] = mapped_column(String(40))
+    start_chainage_m: Mapped[float] = mapped_column(Float)
+    end_chainage_m: Mapped[float] = mapped_column(Float)
+    lat: Mapped[float | None] = mapped_column(Float)
+    lon: Mapped[float | None] = mapped_column(Float)
+    location_note: Mapped[str | None] = mapped_column(String(200))
+    data_label: Mapped[str] = mapped_column(String(16), default=REAL)
+
+
 class TrackAnomaly(Base):
     __tablename__ = "track_anomalies"
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -107,6 +124,7 @@ class TrackAnomaly(Base):
     chainage_m: Mapped[float | None] = mapped_column(Float)
     location_confidence: Mapped[str] = mapped_column(String(10))
     model_version_id: Mapped[int] = mapped_column(ForeignKey("model_versions.id"))
+    segment_id: Mapped[int | None] = mapped_column(ForeignKey("track_segments.id"))
     data_label: Mapped[str] = mapped_column(String(16), default=REAL)
 
 

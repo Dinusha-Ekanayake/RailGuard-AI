@@ -19,6 +19,7 @@ from railguard.api.db.models import (
     SimulationRun,
     SimulatorSnapshot,
     TrackAnomaly,
+    TrackSegment,
     Train,
 )
 
@@ -144,6 +145,35 @@ def track_summary(session: Session) -> dict[str, Any]:
         "chainage_min_m": chain[0],
         "chainage_max_m": chain[1],
     }
+
+
+def track_segments(session: Session, route_id: str | None = None) -> list[dict[str, Any]]:
+    """Segments that hold at least one anomaly, by route and chainage, with counts."""
+    ratio = TrackAnomaly.score / TrackAnomaly.threshold
+    query = (
+        select(TrackSegment, func.count(TrackAnomaly.id), func.max(ratio))
+        .join(TrackAnomaly, TrackAnomaly.segment_id == TrackSegment.id)
+        .group_by(TrackSegment.id)
+        .order_by(TrackSegment.route_id, TrackSegment.start_chainage_m)
+    )
+    if route_id:
+        query = query.where(TrackSegment.route_id == route_id)
+    return [
+        {
+            "id": segment.id,
+            "route_id": segment.route_id,
+            "segment_key": segment.segment_key,
+            "start_chainage_m": segment.start_chainage_m,
+            "end_chainage_m": segment.end_chainage_m,
+            "lat": segment.lat,
+            "lon": segment.lon,
+            "location_note": segment.location_note,
+            "data_label": segment.data_label,
+            "anomalies": int(count),
+            "max_score_ratio": float(peak),
+        }
+        for segment, count, peak in session.execute(query).all()
+    ]
 
 
 # --- incidents ------------------------------------------------------------------------
@@ -338,6 +368,69 @@ def models_with_counts(session: Session) -> list[tuple[ModelVersion, int]]:
         select(ModelVersion).order_by(ModelVersion.model_name, ModelVersion.version)
     )
     return [(m, int(counts.get(m.id, 0)) + int(track.get(m.id, 0))) for m in models]
+
+
+def score_distribution(
+    session: Session, model_version_id: int, bins: int = 10, period: str = "month"
+) -> dict[str, Any]:
+    """Distribution of score / threshold over a model's stored episodes, plus a summary per
+    period so a shift in scores over time is visible. Equipment and track episodes count."""
+    rows: list[tuple[datetime, float, float]] = []
+    for table in (ModelPrediction, TrackAnomaly):
+        rows += [
+            (start, float(score), float(threshold))
+            for start, score, threshold in session.execute(
+                select(table.timestamp_start, table.score, table.threshold).where(
+                    table.model_version_id == model_version_id
+                )
+            ).all()
+        ]
+    ratios = [score / threshold for _, score, threshold in rows if threshold > 0]
+    histogram: list[dict[str, float | int]] = []
+    if ratios:
+        low, high = min(ratios), max(ratios)
+        if high == low:
+            high = low + 1e-9
+        width = (high - low) / bins
+        counts = [0] * bins
+        for value in ratios:
+            counts[min(int((value - low) / width), bins - 1)] += 1
+        histogram = [
+            {"lower": low + i * width, "upper": low + (i + 1) * width, "count": counts[i]}
+            for i in range(bins)
+        ]
+    by_period: dict[str, list[float]] = {}
+    for start, score, threshold in sorted(rows):
+        if threshold <= 0:
+            continue
+        if period == "week":
+            year, week, _ = start.isocalendar()
+            key = f"{year}-W{week:02d}"
+        else:
+            key = start.strftime("%Y-%m")
+        by_period.setdefault(key, []).append(score / threshold)
+    periods = []
+    for key, values in by_period.items():
+        ordered = sorted(values)
+        middle = len(ordered) // 2
+        median = (
+            ordered[middle] if len(ordered) % 2 else (ordered[middle - 1] + ordered[middle]) / 2
+        )
+        periods.append(
+            {
+                "period": key,
+                "episodes": len(values),
+                "median_ratio": median,
+                "max_ratio": ordered[-1],
+            }
+        )
+    return {
+        "model_version_id": model_version_id,
+        "episodes": len(ratios),
+        "bins": histogram,
+        "by_period": periods,
+        "period": period,
+    }
 
 
 def table_count(session: Session, model: Any) -> int:

@@ -11,6 +11,7 @@ from railguard.api.db.models import (
     Equipment,
     HistoricalIncident,
     ModelPrediction,
+    ModelVersion,
     SimulationRun,
     TrackAnomaly,
 )
@@ -23,6 +24,7 @@ from railguard.api.schemas import (
     ModelVersionOut,
     OverviewOut,
     Page,
+    ScoreDistributionOut,
 )
 
 NOTICE = "Research prototype. Not a railway control, signalling or safety system."
@@ -73,6 +75,22 @@ def models(session: SessionDep) -> list[ModelVersionOut]:
         item.predictions = count
         out.append(item)
     return out
+
+
+@router.get("/models/{model_id}/scores", response_model=ScoreDistributionOut)
+def model_scores(
+    session: SessionDep,
+    model_id: int,
+    bins: Annotated[int, Query(ge=2, le=50)] = 10,
+    period: Annotated[str, Query(pattern="^(month|week)$")] = "month",
+) -> ScoreDistributionOut:
+    if session.get(ModelVersion, model_id) is None:
+        raise HTTPException(status_code=404, detail=f"model version {model_id} not found")
+    return ScoreDistributionOut(
+        **repo.score_distribution(session, model_id, bins, period),
+        notice="Score divided by the frozen threshold. A change over time is a prompt to "
+        "check the data, not evidence of a fault.",
+    )
 
 
 @router.get("/alerts", response_model=Page[AlertOut])
