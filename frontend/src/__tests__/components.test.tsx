@@ -5,6 +5,7 @@ import { AlertTable } from "@/components/AlertTable";
 import { ConfidenceBadge, DataLabelBadge } from "@/components/Badges";
 import { BarChart } from "@/components/BarChart";
 import { LineChart } from "@/components/LineChart";
+import { ScatterPlot } from "@/components/ScatterPlot";
 import { Async, ErrorBox } from "@/components/States";
 import { TrackDiagram } from "@/components/TrackDiagram";
 
@@ -100,4 +101,48 @@ it("shows loading, error with retry, and data", async () => {
   expect(screen.getByText("value 4")).toBeInTheDocument();
   render(<ErrorBox message="down" />);
   expect(screen.getAllByRole("alert").at(-1)).toHaveTextContent("NEXT_PUBLIC_API_URL");
+});
+
+it("scatter plot draws points, a reference line and an empty state", () => {
+  const { rerender } = render(
+    <ScatterPlot
+      label="demo"
+      xLabel="x"
+      yLabel="y"
+      referenceY={1}
+      points={[
+        { x: 0, y: 2, tone: "high", label: "a" },
+        { x: 10, y: 1.5, tone: "none", label: "b" },
+      ]}
+    />,
+  );
+  const svg = screen.getByRole("img", { name: "demo" });
+  const points = screen.getAllByTestId("point");
+  expect(points).toHaveLength(2);
+  expect(points[0]).toHaveClass("tone-high");
+  expect(screen.getByTestId("reference")).toBeInTheDocument();
+  expect(svg.querySelector("title")!.textContent).toBe("a");
+  rerender(<ScatterPlot label="demo" xLabel="x" yLabel="y" points={[]} empty="none here" />);
+  expect(screen.getByText("none here")).toBeInTheDocument();
+});
+
+it("an equal-aspect scatter keeps both axes at the same scale", () => {
+  render(
+    <ScatterPlot
+      label="map"
+      xLabel="east"
+      yLabel="north"
+      equalAspect
+      width={400}
+      height={300}
+      points={[
+        { x: 0, y: 0, tone: "high", label: "a" },
+        { x: 100, y: 1, tone: "high", label: "b" },
+      ]}
+    />,
+  );
+  const [a, b] = screen.getAllByTestId("point");
+  const dx = Number(b!.getAttribute("cx")) - Number(a!.getAttribute("cx"));
+  const dy = Number(a!.getAttribute("cy")) - Number(b!.getAttribute("cy"));
+  expect(dx / 100).toBeCloseTo(dy / 1, 6);
 });

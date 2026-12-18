@@ -2125,7 +2125,7 @@
   "database": "ok",
   "notice": "Research prototype. Not a railway control, signalling or safety system.",
   "status": "ok",
-  "version": "1.0.0"
+  "version": "1.1.0"
  },
  "/incidents/summary": {
   "accidents": 400,
@@ -2299,6 +2299,138 @@
    "version": "demo"
   }
  ],
+ "/models/1/scores": {
+  "bins": [
+   {
+    "count": 1,
+    "lower": 1.5118303231452015,
+    "upper": 1.5308132150385467
+   },
+   {
+    "count": 0,
+    "lower": 1.5308132150385467,
+    "upper": 1.549796106931892
+   },
+   {
+    "count": 0,
+    "lower": 1.549796106931892,
+    "upper": 1.5687789988252372
+   },
+   {
+    "count": 0,
+    "lower": 1.5687789988252372,
+    "upper": 1.5877618907185824
+   },
+   {
+    "count": 0,
+    "lower": 1.5877618907185824,
+    "upper": 1.6067447826119277
+   },
+   {
+    "count": 0,
+    "lower": 1.6067447826119277,
+    "upper": 1.6257276745052731
+   },
+   {
+    "count": 0,
+    "lower": 1.6257276745052731,
+    "upper": 1.6447105663986183
+   },
+   {
+    "count": 0,
+    "lower": 1.6447105663986183,
+    "upper": 1.6636934582919636
+   },
+   {
+    "count": 0,
+    "lower": 1.6636934582919636,
+    "upper": 1.6826763501853088
+   },
+   {
+    "count": 1,
+    "lower": 1.6826763501853088,
+    "upper": 1.701659242078654
+   }
+  ],
+  "by_period": [
+   {
+    "episodes": 2,
+    "max_ratio": 1.701659242078654,
+    "median_ratio": 1.6067447826119277,
+    "period": "2026-01"
+   }
+  ],
+  "episodes": 2,
+  "model_version_id": 1,
+  "notice": "Score divided by the frozen threshold. A change over time is a prompt to check the data, not evidence of a fault.",
+  "period": "month"
+ },
+ "/models/2/scores": {
+  "bins": [
+   {
+    "count": 1,
+    "lower": 1.1850433323937217,
+    "upper": 1.3022216577988541
+   },
+   {
+    "count": 1,
+    "lower": 1.3022216577988541,
+    "upper": 1.4193999832039863
+   },
+   {
+    "count": 2,
+    "lower": 1.4193999832039863,
+    "upper": 1.5365783086091187
+   },
+   {
+    "count": 0,
+    "lower": 1.5365783086091187,
+    "upper": 1.6537566340142509
+   },
+   {
+    "count": 2,
+    "lower": 1.6537566340142509,
+    "upper": 1.7709349594193833
+   },
+   {
+    "count": 2,
+    "lower": 1.7709349594193833,
+    "upper": 1.8881132848245157
+   },
+   {
+    "count": 1,
+    "lower": 1.8881132848245157,
+    "upper": 2.005291610229648
+   },
+   {
+    "count": 0,
+    "lower": 2.005291610229648,
+    "upper": 2.12246993563478
+   },
+   {
+    "count": 1,
+    "lower": 2.12246993563478,
+    "upper": 2.2396482610399127
+   },
+   {
+    "count": 2,
+    "lower": 2.2396482610399127,
+    "upper": 2.356826586445045
+   }
+  ],
+  "by_period": [
+   {
+    "episodes": 12,
+    "max_ratio": 2.356826586445045,
+    "median_ratio": 1.7541108674190782,
+    "period": "2026-01"
+   }
+  ],
+  "episodes": 12,
+  "model_version_id": 2,
+  "notice": "Score divided by the frozen threshold. A change over time is a prompt to check the data, not evidence of a fault.",
+  "period": "month"
+ },
  "/overview": {
   "data_labels": {
    "alerts": [
@@ -5354,6 +5486,7 @@
     "lon": 80.04155498662341,
     "model_version_id": 2,
     "score": 8.248893052557657,
+    "segment_id": 3,
     "threshold": 3.5,
     "timestamp_end": "2026-01-11T00:04:55.354748",
     "timestamp_start": "2026-01-11T00:04:36.354748"
@@ -5367,6 +5500,7 @@
     "lon": 79.98117593118357,
     "model_version_id": 2,
     "score": 8.031623200794927,
+    "segment_id": 1,
     "threshold": 3.5,
     "timestamp_end": "2026-01-10T23:20:44.655608",
     "timestamp_start": "2026-01-10T23:20:33.655608"
@@ -5380,6 +5514,7 @@
     "lon": 79.92464606815044,
     "model_version_id": 2,
     "score": 7.618750687046623,
+    "segment_id": 8,
     "threshold": 3.5,
     "timestamp_end": "2026-01-06T02:47:15.550496",
     "timestamp_start": "2026-01-06T02:47:09.550496"
@@ -5393,6 +5528,7 @@
     "lon": null,
     "model_version_id": 2,
     "score": 6.87717195063737,
+    "segment_id": null,
     "threshold": 3.5,
     "timestamp_end": "2026-01-05T10:41:02.106797",
     "timestamp_start": "2026-01-05T10:41:00.106797"
@@ -5406,6 +5542,7 @@
     "lon": 79.96165748493266,
     "model_version_id": 2,
     "score": 6.252644137097203,
+    "segment_id": 6,
     "threshold": 3.5,
     "timestamp_end": "2026-01-08T21:57:05.482117",
     "timestamp_start": "2026-01-08T21:56:58.482117"
@@ -5419,6 +5556,7 @@
     "lon": 80.04494057064197,
     "model_version_id": 2,
     "score": 6.2317083785978955,
+    "segment_id": 3,
     "threshold": 3.5,
     "timestamp_end": "2026-01-06T07:00:30.499808",
     "timestamp_start": "2026-01-06T07:00:13.499808"
@@ -5432,6 +5570,7 @@
     "lon": 79.88246870544286,
     "model_version_id": 2,
     "score": 6.047067693335652,
+    "segment_id": 4,
     "threshold": 3.5,
     "timestamp_end": "2026-01-11T08:13:52.142814",
     "timestamp_start": "2026-01-11T08:13:44.142814"
@@ -5445,6 +5584,7 @@
     "lon": null,
     "model_version_id": 2,
     "score": 5.821621194133051,
+    "segment_id": null,
     "threshold": 3.5,
     "timestamp_end": "2026-01-05T19:14:49.742593",
     "timestamp_start": "2026-01-05T19:14:40.742593"
@@ -5458,6 +5598,7 @@
     "lon": 79.93703975709614,
     "model_version_id": 2,
     "score": 5.27648939414178,
+    "segment_id": 7,
     "threshold": 3.5,
     "timestamp_end": "2026-01-14T04:48:09.361463",
     "timestamp_start": "2026-01-14T04:48:07.361463"
@@ -5471,6 +5612,7 @@
     "lon": 79.87292169182808,
     "model_version_id": 2,
     "score": 4.97941256163533,
+    "segment_id": 5,
     "threshold": 3.5,
     "timestamp_end": "2026-01-08T00:03:00.096358",
     "timestamp_start": "2026-01-08T00:02:41.096358"
@@ -5484,6 +5626,7 @@
     "lon": 79.93204572019728,
     "model_version_id": 2,
     "score": 4.822890354329759,
+    "segment_id": 9,
     "threshold": 3.5,
     "timestamp_end": "2026-01-09T14:46:13.927393",
     "timestamp_start": "2026-01-09T14:46:01.927393"
@@ -5497,6 +5640,7 @@
     "lon": 79.90942683040177,
     "model_version_id": 2,
     "score": 4.147651663378026,
+    "segment_id": 2,
     "threshold": 3.5,
     "timestamp_end": "2026-01-11T22:31:02.073497",
     "timestamp_start": "2026-01-11T22:30:54.073497"
@@ -5506,6 +5650,125 @@
   "offset": 0,
   "total": 12
  },
+ "/track/segments": [
+  {
+   "anomalies": 1,
+   "data_label": "synthetic",
+   "end_chainage_m": 3000.0,
+   "id": 5,
+   "lat": 6.923282327618159,
+   "location_note": "GPS of an anomaly in this band (high confidence)",
+   "lon": 79.87292169182808,
+   "max_score_ratio": 1.4226893033243802,
+   "route_id": "demo-route",
+   "segment_key": "km-0002",
+   "start_chainage_m": 2000.0
+  },
+  {
+   "anomalies": 1,
+   "data_label": "synthetic",
+   "end_chainage_m": 5000.0,
+   "id": 4,
+   "lat": 6.94048415395109,
+   "location_note": "GPS of an anomaly in this band (high confidence)",
+   "lon": 79.88246870544286,
+   "max_score_ratio": 1.727733626667329,
+   "route_id": "demo-route",
+   "segment_key": "km-0004",
+   "start_chainage_m": 4000.0
+  },
+  {
+   "anomalies": 1,
+   "data_label": "synthetic",
+   "end_chainage_m": 10000.0,
+   "id": 2,
+   "lat": 6.989057352075265,
+   "location_note": "GPS of an anomaly in this band (medium confidence)",
+   "lon": 79.90942683040177,
+   "max_score_ratio": 1.1850433323937217,
+   "route_id": "demo-route",
+   "segment_key": "km-0009",
+   "start_chainage_m": 9000.0
+  },
+  {
+   "anomalies": 1,
+   "data_label": "synthetic",
+   "end_chainage_m": 13000.0,
+   "id": 8,
+   "lat": 7.016479402072854,
+   "location_note": "GPS of an anomaly in this band (low confidence)",
+   "lon": 79.92464606815044,
+   "max_score_ratio": 2.176785910584749,
+   "route_id": "demo-route",
+   "segment_key": "km-0012",
+   "start_chainage_m": 12000.0
+  },
+  {
+   "anomalies": 1,
+   "data_label": "synthetic",
+   "end_chainage_m": 15000.0,
+   "id": 9,
+   "lat": 7.029812108463562,
+   "location_note": "GPS of an anomaly in this band (low confidence)",
+   "lon": 79.93204572019728,
+   "max_score_ratio": 1.3779686726656455,
+   "route_id": "demo-route",
+   "segment_key": "km-0014",
+   "start_chainage_m": 14000.0
+  },
+  {
+   "anomalies": 1,
+   "data_label": "synthetic",
+   "end_chainage_m": 16000.0,
+   "id": 7,
+   "lat": 7.038810373146201,
+   "location_note": "GPS of an anomaly in this band (medium confidence)",
+   "lon": 79.93703975709614,
+   "max_score_ratio": 1.507568398326223,
+   "route_id": "demo-route",
+   "segment_key": "km-0015",
+   "start_chainage_m": 15000.0
+  },
+  {
+   "anomalies": 1,
+   "data_label": "synthetic",
+   "end_chainage_m": 21000.0,
+   "id": 6,
+   "lat": 7.083166639518309,
+   "location_note": "GPS of an anomaly in this band (low confidence)",
+   "lon": 79.96165748493266,
+   "max_score_ratio": 1.7864697534563436,
+   "route_id": "demo-route",
+   "segment_key": "km-0020",
+   "start_chainage_m": 20000.0
+  },
+  {
+   "anomalies": 1,
+   "data_label": "synthetic",
+   "end_chainage_m": 25000.0,
+   "id": 1,
+   "lat": 7.118335011141575,
+   "location_note": "GPS of an anomaly in this band (medium confidence)",
+   "lon": 79.98117593118357,
+   "max_score_ratio": 2.294749485941408,
+   "route_id": "demo-route",
+   "segment_key": "km-0024",
+   "start_chainage_m": 24000.0
+  },
+  {
+   "anomalies": 2,
+   "data_label": "synthetic",
+   "end_chainage_m": 37000.0,
+   "id": 3,
+   "lat": 7.227126102024173,
+   "location_note": "GPS of an anomaly in this band (high confidence)",
+   "lon": 80.04155498662341,
+   "max_score_ratio": 2.356826586445045,
+   "route_id": "demo-route",
+   "segment_key": "km-0036",
+   "start_chainage_m": 36000.0
+  }
+ ],
  "/track/summary": {
   "by_confidence": {
    "high": 4,

@@ -272,6 +272,8 @@ def test_openapi_lists_every_planned_endpoint(empty: tuple[TestClient, Database]
         "/api/simulator/scenarios/{scenario_id}/run",
         "/api/alerts",
         "/api/models",
+        "/api/models/{model_id}/scores",
+        "/api/track/segments",
     }
     assert expected <= paths
 

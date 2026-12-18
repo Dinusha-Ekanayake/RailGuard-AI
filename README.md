@@ -82,11 +82,13 @@ python -m scripts.seed_db --reset                # load the real outputs into th
 
 Add `--mlflow-uri http://localhost:5000` to the EXP-002 and EXP-003 runners to record the run in MLflow.
 
+The EDA notebooks in `notebooks/` cover MetroPT-3 (01), the track recordings (02) and FRA Form 54 (03). `python -m scripts.build_eda_notebook` writes any that are missing; add `--force` to rebuild them. Open them in JupyterLab (`pip install -e ".[analysis]"`) with the raw files in place.
+
 ## Project docs
 
 - [Master document](docs/RailGuard_AI_Project_Master_Document.docx): the source of truth, with [errata](docs/master-doc-errata.md)
 - [Architecture](docs/architecture/README.md) · [Final report](docs/report.md) · [Limitations](docs/limitations.md) · [Demo script](docs/demo-script.md)
-- [AGENTS.md](AGENTS.md): workflow, branches, conventions
+- [CONTRIBUTING.md](CONTRIBUTING.md): workflow, branches, conventions
 - [specs/](specs/): spec-driven phase specs
 - [DEVLOG](docs/logs/DEVLOG.md) · [CHANGELOG](CHANGELOG.md) · [Decisions](docs/decisions/) · [Risks](docs/risk-register.md)
 

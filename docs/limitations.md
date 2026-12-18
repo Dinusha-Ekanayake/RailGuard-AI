@@ -19,6 +19,7 @@ RailGuard AI is an academic research prototype. This page lists what its results
 ## Results still to be produced on the full data
 
 - The EXP-003 track run and the FRA analysis have been built and tested on synthetic data with the same columns. Their real-data runs need the raw files, which are kept outside the repository; see the commands in [report.md](report.md).
+- Notebooks 02 (track) and 03 (FRA) are committed without outputs for the same reason. Their code is tested on synthetic data.
 
 ## Software
 

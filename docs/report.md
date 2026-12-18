@@ -1,4 +1,4 @@
-# RailGuard AI: final report (v1.0.0)
+# RailGuard AI: final report (v1.1.0)
 
 Research prototype for railway safety analytics, equipment and track anomaly detection, and a deterministic rule engine over a synthetic simulator. This report covers the architecture, methods, evaluation, limitations, safety boundary and future work, as the master document's definition of done asks.
 
@@ -27,6 +27,7 @@ See [architecture/README.md](architecture/README.md). Offline pipelines write re
 - Column aliases resolved from the file; 1, 2 and 5 s trailing time and frequency features.
 - GPS aligned to chainage, with a location confidence that drops on gaps and jumps.
 - E0 and E1 scores with stability checks: split halves, seeds, window sizes and whether high scores cluster along the chainage more than chance.
+- Episodes are grouped into 1 km route segments. The dashboard shows them on a GPS route map, as score against threshold along the route, and as counts per segment.
 
 ### 3.3 Accident history (spec 004)
 
@@ -82,9 +83,9 @@ All ten scenarios produce exactly their expected rules and open alerts ([scenari
 
 ### 4.4 Software
 
-- 346 Python tests (plus 4 slow real-data tests run by hand) and 30 dashboard tests; Python coverage about 98%.
+- 343 Python tests (plus 4 slow real-data tests run by hand) and 36 dashboard tests; Python coverage about 98%.
 - `tests/test_end_to_end.py` traces every alert source through the API to the record that raised it.
-- CI runs lint, types, tests, a dashboard build, a repository hygiene check and a Docker stack smoke test on every push.
+- CI runs lint, types, tests, a dashboard build, a dependency audit (pip-audit and npm audit), a repository hygiene check and a Docker stack smoke test on every push.
 
 ## 5. Limitations
 
@@ -99,7 +100,7 @@ See [limitations.md](limitations.md). In short: few labelled events, approximate
 
 ## 7. Future work
 
-- Run EXP-003 and the FRA analysis on the full files and add the results here.
+- Run EXP-003 and the FRA analysis on the full files and add the results here, and run notebooks 02 and 03 on the same files.
 - Add E2 and E3 equipment models and compare them against E1 on the same events.
 - Get inspection or maintenance records to check track anomalies against.
 - Add exposure data (train-miles) so accident counts can become rates.

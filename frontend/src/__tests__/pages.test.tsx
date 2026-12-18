@@ -88,6 +88,22 @@ it("track page filters by location confidence", async () => {
   });
 });
 
+it("track page draws the route map, the score along the route and the segments", async () => {
+  render(<TrackPage />);
+  const items = (recorded["/track/anomalies"] as { items: { lat: number | null; chainage_m: number | null }[] }).items;
+  const map = await screen.findByRole("img", { name: "Anomaly positions from GPS" });
+  expect(within(map).getAllByTestId("point")).toHaveLength(items.filter((a) => a.lat !== null).length);
+  const along = screen.getByRole("img", { name: "Score against threshold along the route" });
+  expect(within(along).getAllByTestId("point")).toHaveLength(items.filter((a) => a.chainage_m !== null).length);
+  expect(within(along).getByTestId("reference")).toBeInTheDocument();
+  const unplaced = items.filter((a) => a.lat === null).length;
+  if (unplaced > 0) expect(screen.getByText(/have no\s+GPS position/)).toBeInTheDocument();
+  const segments = recorded["/track/segments"] as unknown[];
+  const bars = await screen.findByRole("list", { name: "Anomalies per segment" });
+  expect(within(bars).getAllByRole("listitem")).toHaveLength(Math.min(segments.length, 10));
+  expect(screen.getByText(/not an inspection result/)).toBeInTheDocument();
+});
+
 it("incident page shows the historical statistics with caveats", async () => {
   render(<IncidentsPage />);
   expect(await screen.findByText("Accidents by year")).toBeInTheDocument();
@@ -155,6 +171,22 @@ it("model page lists models with their limitations", async () => {
   const models = recorded["/models"] as { model_name: string }[];
   expect(await screen.findByText(models[0]!.model_name, { exact: false })).toBeInTheDocument();
   expect(screen.getAllByText("Limitations:").length).toBe(models.length);
+});
+
+it("model page shows each model's score distribution by period", async () => {
+  render(<ModelsPage />);
+  const models = recorded["/models"] as { id: number }[];
+  const withScores = models.filter((m) => (recorded[`/models/${m.id}/scores`] as { episodes: number }).episodes > 0);
+  expect(withScores.length).toBeGreaterThan(0);
+  const first = withScores[0]!;
+  const bars = await screen.findByRole("list", { name: `Score distribution for model ${first.id}` });
+  const recordedBins = (recorded[`/models/${first.id}/scores`] as { bins: unknown[] }).bins;
+  expect(within(bars).getAllByRole("listitem")).toHaveLength(recordedBins.length);
+  expect(screen.getAllByText("Score distribution")).toHaveLength(withScores.length);
+  expect(screen.getAllByRole("columnheader", { name: "Month" }).length).toBe(withScores.length);
+  if (withScores.length < models.length) {
+    expect(screen.getAllByText(/no score distribution yet/).length).toBe(models.length - withScores.length);
+  }
 });
 
 it("shows the API error when the backend is down", async () => {

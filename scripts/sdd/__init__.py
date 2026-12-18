@@ -1,1 +1,1 @@
-"""SDD automation: task parsing, briefs, checks, run state and hooks for ``/sdd-run``."""
+"""Project quality gate for spec-driven development: ``python -m scripts.sdd check``."""

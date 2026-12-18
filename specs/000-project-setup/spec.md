@@ -11,9 +11,8 @@ A reproducible foundation is needed before any data or ML work starts.
 - REQ-000-01: Python 3.12 venv, isolated per project, with deps declared in `pyproject.toml`.
 - REQ-000-02: Repository layout follows master doc §13.
 - REQ-000-03: Raw and processed data are never committed. Provenance and checksums are recorded.
-- REQ-000-04: CI runs lint, type-check and tests on PRs to `dev` and `main`, and rejects large files and AI attribution.
-- REQ-000-05: Tracking files exist: AGENTS.md, CLAUDE.md, DEVLOG, CHANGELOG, ADRs, risk register, SDD skill.
-- REQ-000-06: Graphify is configured for token-efficient codebase queries.
+- REQ-000-04: CI runs lint, type-check and tests on PRs to `dev` and `main`, and rejects large files and attribution trailers in commit messages.
+- REQ-000-05: Tracking files exist: CONTRIBUTING.md, DEVLOG, CHANGELOG, ADRs, risk register.
 
 ## Acceptance criteria
 - [x] AC-01: A fresh clone plus the README setup commands give passing `pytest`, `ruff` and `mypy`.

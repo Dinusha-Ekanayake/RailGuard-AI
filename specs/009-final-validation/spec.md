@@ -28,7 +28,7 @@ Each part was built and tested on its own branch. Before the first release, the 
 - [x] AC-01: `tests/test_end_to_end.py` passes.
 - [x] AC-02: `python -m scripts.sdd check` passes; dashboard tests pass.
 - [x] AC-03: CI passes on the release PR, including the Docker stack test.
-- [x] AC-04: `main` is tagged `v1.0.0`.
+- [ ] AC-04: `main` is tagged `v1.0.0`. The release was merged to `main`; the tag is still to be created by the owner.
 
 ## Data caveats & safety boundary
 - The report states which results come from real data (EXP-002, scenarios on synthetic data) and which runs are still pending.

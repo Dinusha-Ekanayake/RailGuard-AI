@@ -102,3 +102,13 @@ select, input { font: inherit; padding: 0.25rem 0.4rem; border: 1px solid var(--
   .nav { width: auto; }
   .nav ul { display: flex; flex-wrap: wrap; gap: 0.2rem; }
 }
+.chart-point { stroke: #fff; stroke-width: 1; fill: var(--muted); }
+.chart-point.tone-high { fill: var(--ok); }
+.chart-point.tone-medium { fill: var(--medium); }
+.chart-point.tone-low { fill: var(--high); }
+.chart-reference { stroke: var(--critical); stroke-dasharray: 4 3; }
+.legend { display: flex; gap: 0.9rem; flex-wrap: wrap; font-size: 0.85rem; color: var(--muted); margin: 0.3rem 0 0.8rem; }
+.legend-dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; margin-right: 0.3rem; vertical-align: middle; background: var(--muted); }
+.legend-dot.tone-high { background: var(--ok); }
+.legend-dot.tone-medium { background: var(--medium); }
+.legend-dot.tone-low { background: var(--high); }
