@@ -3,6 +3,11 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: SemVer, with milestone tags on `main`.
 
 ## [Unreleased]
+### Documentation
+- New guides: documentation index (`docs/README.md`), command reference (`docs/cli.md`), configuration reference, testing guide and troubleshooting guide.
+- Rewrote the project README with setup for macOS, Linux and Windows, a repository layout and a documentation map.
+- Expanded the architecture guide (design principles, data flow, data model, alert lifecycle), the API guide (pagination, errors, examples, WebSocket messages), the simulator guide (rules, event lifecycle, scenario file format, adding a scenario), the deployment guide (services, settings, everyday commands, security notes), the dashboard guide and the contributing guide.
+- Fixed the simulator package path in the architecture guide (`src/railguard/simulation`).
 
 ## [1.1.0] - 2026-12-18
 ### Added
