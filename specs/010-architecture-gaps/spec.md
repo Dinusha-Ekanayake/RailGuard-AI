@@ -24,7 +24,7 @@ A review of v1.0.0 against the master doc found five items that the doc lists an
 - REQ-010-01: A segment key is a pure function of route and chainage; anomalies without chainage have no segment.
 - REQ-010-02: The score distribution uses score divided by threshold, covers both equipment and track episodes of the model, and returns 404 for an unknown model.
 - REQ-010-03: Location shown on the map keeps its confidence label; points without a position are counted, not drawn.
-- REQ-010-04: The audit job fails on known high-severity vulnerabilities in runtime dependencies.
+- REQ-010-04: The audit job fails on any known vulnerability in the installed Python packages and on high-severity or worse ones in the dashboard's runtime npm packages.
 - REQ-010-05: Notebook builders produce valid notebooks whose code compiles and whose logic lives in `src/railguard`.
 
 ## Acceptance criteria

@@ -25,11 +25,11 @@ npm run dev                  # http://localhost:3000
 |---|---|---|
 | Operations overview | `/` | counts, open alerts by severity and source, where each table's data comes from |
 | Equipment | `/equipment`, `/equipment/{id}` | monitored units; readings per signal with anomaly episodes shaded |
-| Track intelligence | `/track` | vibration anomaly episodes from unlabelled data, with location confidence |
+| Track intelligence | `/track` | route map, score along the route, anomalies per 1 km segment and the episode list, each with location confidence |
 | Historical incidents | `/incidents` | FRA accident counts by year, type, cause group and state, with caveats |
 | Simulator | `/simulator` | run a synthetic scenario and replay it on a line diagram |
 | Alert investigation | `/alerts` | filter, acknowledge and resolve alerts; each links to its evidence |
-| Model monitoring | `/models` | model versions, metrics by split and limitations |
+| Model monitoring | `/models` | model versions, metrics by split, limitations and score distribution by month or week |
 
 An alert's **View evidence** link opens the unit's readings, the highlighted track anomaly, or the simulator run at the time the rule fired.
 

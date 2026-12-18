@@ -2125,7 +2125,7 @@
   "database": "ok",
   "notice": "Research prototype. Not a railway control, signalling or safety system.",
   "status": "ok",
-  "version": "1.0.0"
+  "version": "1.1.0"
  },
  "/incidents/summary": {
   "accidents": 400,

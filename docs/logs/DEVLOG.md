@@ -2,6 +2,17 @@
 
 Newest entry at the top. Each entry records what was done, the decisions made and what comes next.
 
+## 2026-12-18: Spec 010 implemented (gaps against the master doc, v1.1.0)
+**Done**
+- Reviewed the repository against the master doc, the assignment and the plan. Five items were missing: the `track_segments` table (§9.3), the track map and score plot and the model score distribution (§10), a dependency audit in CI (§12) and notebooks 02 and 03 (§13). All five are now in.
+- T-010-01 to T-010-06: segments and their endpoint, model score distribution endpoint, dashboard charts, notebooks 02 and 03, CI audit job, docs and version 1.1.0.
+- Rewrote the contributing guide for people and removed local tool configuration.
+- 343 Python tests (plus 4 slow real-data tests run by hand) and 36 dashboard tests pass; coverage 98%.
+
+**Decisions:** a segment is 1 km of chainage on one route and says nothing about the track's condition; the score distribution divides by the frozen threshold so models compare on one scale; notebooks 02 and 03 are committed without outputs because the raw files stay outside the repository.
+
+**Next:** run EXP-003, the FRA analysis and notebooks 02 and 03 on the full files; create the `v1.0.0` and `v1.1.0` tags.
+
 ## 2026-12-16: Spec 009 implemented (final validation, v1.0.0)
 **Done**
 - T-009-01 to T-009-07: end-to-end trace tests for equipment, track and rule alerts; architecture overview, final report, limitations and demo script; README rewritten; version 1.0.0; release to `main`.

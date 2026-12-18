@@ -4,6 +4,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: Se
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-18
+### Added
+- Gaps against the master doc closed (spec 010): `track_segments` table with 1 km route segments and `segment_id` on track anomalies; `GET /api/track/segments` and `GET /api/models/{id}/scores` (score-to-threshold distribution with a monthly or weekly summary); route map, score along the route and anomalies per segment on the track page; score distribution on the model page.
+- EDA notebooks for the track recordings (02) and FRA Form 54 (03), built by `scripts/build_eda_notebook.py`, which now leaves existing notebooks alone unless `--force` is given. Their code is tested on synthetic data.
+- Dependency audit job in CI: `pip-audit` on the Python packages and `npm audit` (high and above) on the dashboard's runtime packages.
+- Tests for the check command's CLI and step runner, the CI workflow's jobs, and the notebook builder.
+
+### Changed
+- `AGENTS.md` replaced by `CONTRIBUTING.md`, a contributing guide for people; local tool configuration and helper scripts removed, so `scripts.sdd` now offers only `check`.
+- CI's commit message check now rejects any attribution trailer.
+- Spec 009 records that the `v1.0.0` tag is still to be created.
+
 ## [1.0.0] - 2026-12-16
 ### Added
 - Phase 0 scaffold: package skeleton, venv config, SDD templates, governance docs, CI.

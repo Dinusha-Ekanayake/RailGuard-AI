@@ -39,12 +39,14 @@ The seeder prints what it loaded and what it skipped. A missing input is skipped
 | GET | `/api/overview` | counts, open alerts by severity and source, latest alerts, data labels |
 | GET | `/api/datasets` | dataset register entries in the database |
 | GET | `/api/models` | model versions with metrics, limitations and prediction counts |
+| GET | `/api/models/{id}/scores?bins=&period=` | score-to-threshold distribution of the model's stored episodes, with a monthly or weekly summary |
 | GET | `/api/equipment` | equipment with signals, reading span and anomaly count |
 | GET | `/api/equipment/{id}` | one unit |
 | GET | `/api/equipment/{id}/readings?signal=&start=&end=&limit=` | one signal's series (`truncated` when cut at `limit`) |
 | GET | `/api/equipment/{id}/anomalies?start=&end=&model=` | anomaly episodes with score and threshold |
 | GET | `/api/track/anomalies?confidence=&min_score_ratio=&limit=&offset=` | track episodes, highest score first, with location confidence |
 | GET | `/api/track/summary` | counts by location confidence and chainage range |
+| GET | `/api/track/segments?route_id=` | 1 km route segments with anomaly count, peak score ratio and location note |
 | GET | `/api/incidents?year_from=&year_to=&event_type=&state=` | accidents, newest first |
 | GET | `/api/incidents/summary?...` | counts by year, type, state and cause group, totals, caveats |
 | GET | `/api/simulator/scenarios` | the ten scenarios with expected rules and latest run |
@@ -63,6 +65,8 @@ Lists that can grow return `{items, total, limit, offset}`.
 ## Reading the answers
 - `data_label` is `real` for records derived from MetroPT-3, the Zenodo track recordings or FRA Form 54, and `synthetic` for the simulator and demo data.
 - Equipment and track records are **anomaly episodes**: windows whose unsupervised score passed the model's frozen threshold, merged when close together. They are not diagnosed faults or inspected defects.
+- Track segments group episodes by 1 km of chainage along a route (`track_segments` table). A busy segment says where unusual vibration was recorded, not what state the track is in.
+- A model's score distribution divides each episode's score by the model's frozen threshold. A shift over time is a prompt to check the data, not evidence of a fault.
 - Simulator events are simulated rule conflicts in a synthetic model.
 - Reseeding with `--reset` rebuilds the database and clears alert acknowledgements (ADR-0004).
 

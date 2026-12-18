@@ -32,12 +32,12 @@ Open http://localhost:3000. The API's OpenAPI page is at http://localhost:8000/d
 ## 4. Equipment and track (2 minutes)
 
 - **Equipment:** sensor series with anomaly episodes and their thresholds. With the real MetroPT-3 outputs loaded, the scores are from EXP-002.
-- **Track:** anomaly episodes along the chainage, each with a location confidence. An anomaly is unusual vibration, not an inspected defect.
+- **Track:** the route map, score against threshold along the route and anomalies per 1 km segment, then the episode list with each location confidence. An anomaly is unusual vibration, not an inspected defect.
 
 ## 5. History and models (1 minute)
 
 - **Incidents:** FRA Form 54 counts by year, type and cause, with the caveats shown beside them.
-- **Models:** each model version with its task, data label and limitations.
+- **Models:** each model version with its task, data label and limitations, and the spread of its scores against the threshold by month.
 
 ## 6. Reproducibility (1 minute)
 
