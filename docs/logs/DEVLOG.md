@@ -2,6 +2,16 @@
 
 Newest entry at the top. Each entry records what was done, the decisions made and what comes next.
 
+## 2026-12-18: Documentation review
+**Done**
+- Checked every README and guide against the current code and filled the gaps: setup, architecture, usage, configuration, testing, deployment and troubleshooting.
+- Added `docs/README.md`, `docs/cli.md`, `docs/configuration.md`, `docs/testing.md` and `docs/troubleshooting.md`; expanded the README, architecture, API, simulator, deployment, dashboard and contributing guides.
+- Examples in the API guide were taken from the running API on demo data.
+
+**Decisions:** one fact lives in one place and other guides link to it (settings in the configuration reference, commands in the command reference).
+
+**Next:** as before.
+
 ## 2026-12-18: Spec 010 implemented (gaps against the master doc, v1.1.0)
 **Done**
 - Reviewed the repository against the master doc, the assignment and the plan. Five items were missing: the `track_segments` table (§9.3), the track map and score plot and the model score distribution (§10), a dependency audit in CI (§12) and notebooks 02 and 03 (§13). All five are now in.
