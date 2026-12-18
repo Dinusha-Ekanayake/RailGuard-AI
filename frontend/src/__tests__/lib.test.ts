@@ -2,6 +2,8 @@ import { ApiError, api, buildUrl } from "@/lib/api";
 import { evidenceFor, queryParam } from "@/lib/evidence";
 import { formatDateTime, formatNumber, formatUsd, scoreRatio, titleCase } from "@/lib/format";
 import { downsample, extent, linear, ticks } from "@/lib/scale";
+import { routePoints, scorePoints } from "@/lib/track";
+import type { TrackAnomaly } from "@/lib/types";
 
 import { alert, mockFetch } from "./fixtures";
 
@@ -99,5 +101,40 @@ describe("evidenceFor", () => {
     expect(queryParam("run")).toBe("3");
     expect(queryParam("t")).toBeUndefined();
     window.history.replaceState(null, "", "/");
+  });
+});
+
+describe("track points", () => {
+  const base: TrackAnomaly = {
+    id: 1,
+    timestamp_start: "2026-01-01T00:00:00",
+    timestamp_end: "2026-01-01T00:00:05",
+    score: 6,
+    threshold: 3,
+    lat: 40,
+    lon: -3,
+    chainage_m: 2500,
+    location_confidence: "high",
+    model_version_id: 1,
+    data_label: "real",
+  };
+
+  it("projects GPS to km from the first located point and skips missing positions", () => {
+    const pts = routePoints([
+      { ...base, lat: null, lon: null, id: 9 },
+      base,
+      { ...base, id: 2, lat: 40.01, lon: -2.99, location_confidence: "low" },
+    ]);
+    expect(pts).toHaveLength(2);
+    expect(pts[0]).toMatchObject({ id: "1", x: 0, y: 0, tone: "high" });
+    expect(pts[1]!.y).toBeCloseTo(1.1057, 3);
+    expect(pts[1]!.x).toBeCloseTo(0.01 * 111.32 * Math.cos((40 * Math.PI) / 180), 6);
+    expect(pts[1]!.tone).toBe("low");
+    expect(routePoints([{ ...base, lat: null }])).toEqual([]);
+  });
+
+  it("plots score over threshold against chainage in km", () => {
+    const pts = scorePoints([base, { ...base, id: 2, chainage_m: null }, { ...base, id: 3, threshold: 0 }]);
+    expect(pts).toEqual([expect.objectContaining({ id: "1", x: 2.5, y: 2 })]);
   });
 });

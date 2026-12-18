@@ -3,18 +3,45 @@
 import { useEffect, useState } from "react";
 
 import { ConfidenceBadge, DataLabelBadge } from "@/components/Badges";
+import { BarChart } from "@/components/BarChart";
+import { ScatterPlot } from "@/components/ScatterPlot";
 import { StatCard } from "@/components/StatCard";
 import { Async } from "@/components/States";
 import { api } from "@/lib/api";
 import { formatDateTime, formatNumber, scoreRatio } from "@/lib/format";
+import { routePoints, scorePoints } from "@/lib/track";
+import type { TrackSegment } from "@/lib/types";
 import { useApi } from "@/lib/useApi";
 
 const CONFIDENCE = ["high", "medium", "low", "none"];
+function segmentBars(segments: TrackSegment[]) {
+  return [...segments]
+    .sort((a, b) => b.anomalies - a.anomalies || a.start_chainage_m - b.start_chainage_m)
+    .slice(0, 10)
+    .map((s) => ({
+      key: `${formatNumber(s.start_chainage_m / 1000)} to ${formatNumber(s.end_chainage_m / 1000)} km`,
+      count: s.anomalies,
+    }));
+}
+
+function Legend() {
+  return (
+    <div className="legend" aria-label="Location confidence colours">
+      {CONFIDENCE.map((c) => (
+        <span key={c}>
+          <span className={`legend-dot tone-${c}`} />
+          {c}
+        </span>
+      ))}
+    </div>
+  );
+}
 
 export default function TrackPage() {
   const [confidence, setConfidence] = useState<string[]>(CONFIDENCE);
   const summary = useApi(api.trackSummary);
   const list = useApi(() => api.trackAnomalies({ confidence, limit: 200 }), [confidence.join()]);
+  const segments = useApi(api.trackSegments);
 
   const [target, setTarget] = useState<string>();
   useEffect(() => {
@@ -55,6 +82,58 @@ export default function TrackPage() {
           </label>
         ))}
       </div>
+      <Async state={list} what="the route map">
+        {(page) => {
+          const route = routePoints(page.items);
+          const along = scorePoints(page.items);
+          const unplaced = page.items.length - route.length;
+          return (
+            <div className="two-col">
+              <section>
+                <h2>Route map</h2>
+                <Legend />
+                <ScatterPlot
+                  points={route}
+                  label="Anomaly positions from GPS"
+                  xLabel="km east of the first point"
+                  yLabel="km north"
+                  equalAspect
+                  formatTick={(v) => formatNumber(v, 1)}
+                  empty="No anomaly in this filter has a GPS position."
+                />
+                {unplaced > 0 && (
+                  <p className="muted">
+                    {formatNumber(unplaced)} of {formatNumber(page.items.length)} anomalies have no
+                    GPS position and are not drawn.
+                  </p>
+                )}
+              </section>
+              <section>
+                <h2>Score along the route</h2>
+                <Legend />
+                <ScatterPlot
+                  points={along}
+                  label="Score against threshold along the route"
+                  xLabel="chainage (km)"
+                  yLabel="score / threshold"
+                  referenceY={1}
+                  formatTick={(v) => formatNumber(v, 1)}
+                  empty="No anomaly in this filter has a chainage."
+                />
+                <p className="muted">The dashed line is the frozen threshold.</p>
+              </section>
+            </div>
+          );
+        }}
+      </Async>
+      <h2>Anomalies per 1 km segment</h2>
+      <p className="muted">
+        A segment groups anomalies by place. It is not an inspection result.
+      </p>
+      <Async state={segments} what="track segments">
+        {(rows) => <BarChart data={segmentBars(rows)} label="Anomalies per segment" />}
+      </Async>
+      <h2>Anomaly list</h2>
       <Async state={list} what="track anomalies">
         {(page) =>
           page.items.length === 0 ? (

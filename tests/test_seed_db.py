@@ -7,6 +7,7 @@ import pandas as pd
 import pytest
 import yaml
 
+from railguard.api.services import ingest
 from railguard.data.metadata import sha256_file
 from scripts import run_exp002, run_exp003, run_fra_analysis, seed_db
 from tests.api_helpers import api_client
@@ -74,6 +75,14 @@ def test_seed_real_mode_end_to_end(outputs: dict[str, Path]) -> None:
         assert incidents["accidents"] == loaded["historical_incidents"]
         track = client.get("/api/track/summary").json()
         assert track["total"] == loaded.get("track_anomalies", 0)
+        segments = client.get("/api/track/segments").json()
+        with_chainage = [
+            a
+            for a in client.get("/api/track/anomalies", params={"limit": 1000}).json()["items"]
+            if a["chainage_m"] is not None
+        ]
+        assert sum(s["anomalies"] for s in segments) == len(with_chainage)
+        assert all(s["route_id"] == ingest.TRACK_ROUTE for s in segments)
         datasets = {d["name"] for d in client.get("/api/datasets").json()}
         assert {"MetroPT-3", "FRA Form 54", "Synthetic simulator"} <= datasets
         alerts = client.get("/api/alerts", params={"data_label": "real", "limit": 500}).json()

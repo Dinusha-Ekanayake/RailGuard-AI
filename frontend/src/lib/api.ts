@@ -8,11 +8,13 @@ import type {
   Page,
   Prediction,
   ReadingSeries,
+  ScoreDistribution,
   Run,
   SafetyEvent,
   Scenario,
   Snapshot,
   TrackAnomaly,
+  TrackSegment,
   TrackSummary,
 } from "./types";
 
@@ -71,6 +73,7 @@ export const api = {
   anomalies: (id: number) => request<Prediction[]>(`/equipment/${id}/anomalies`),
   trackAnomalies: (params: Params = {}) => request<Page<TrackAnomaly>>("/track/anomalies", params),
   trackSummary: () => request<TrackSummary>("/track/summary"),
+  trackSegments: () => request<TrackSegment[]>("/track/segments"),
   incidentSummary: (params: Params = {}) => request<IncidentSummary>("/incidents/summary", params),
   scenarios: () => request<Scenario[]>("/simulator/scenarios"),
   run: (id: number) => request<Run>(`/simulator/runs/${id}`),
@@ -83,4 +86,5 @@ export const api = {
     request<Alert>(`/alerts/${id}/acknowledge`, undefined, { method: "POST" }),
   resolve: (id: number) => request<Alert>(`/alerts/${id}/resolve`, undefined, { method: "POST" }),
   models: () => request<ModelVersion[]>("/models"),
+  modelScores: (id: number) => request<ScoreDistribution>(`/models/${id}/scores`),
 };

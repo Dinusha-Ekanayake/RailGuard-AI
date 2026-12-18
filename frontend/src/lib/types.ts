@@ -93,7 +93,22 @@ export interface TrackAnomaly {
   chainage_m: number | null;
   location_confidence: string;
   model_version_id: number;
+  segment_id?: number | null;
   data_label: DataLabel;
+}
+
+export interface TrackSegment {
+  id: number;
+  route_id: string;
+  segment_key: string;
+  start_chainage_m: number;
+  end_chainage_m: number;
+  lat: number | null;
+  lon: number | null;
+  location_note: string | null;
+  data_label: DataLabel;
+  anomalies: number;
+  max_score_ratio: number;
 }
 
 export interface TrackSummary {
@@ -231,4 +246,13 @@ export interface ModelVersion {
   limitations: string | null;
   data_label: DataLabel;
   predictions: number;
+}
+
+export interface ScoreDistribution {
+  model_version_id: number;
+  episodes: number;
+  period: string;
+  bins: { lower: number; upper: number; count: number }[];
+  by_period: { period: string; episodes: number; median_ratio: number; max_ratio: number }[];
+  notice: string;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { DataLabelBadge } from "@/components/Badges";
+import { BarChart } from "@/components/BarChart";
 import { Async } from "@/components/States";
 import { api } from "@/lib/api";
 import { formatDateTime, formatNumber } from "@/lib/format";
@@ -43,6 +44,51 @@ function MetricsBlock({ metrics }: { metrics: Record<string, unknown> }) {
   );
 }
 
+function ScoreBlock({ modelId }: { modelId: number }) {
+  const scores = useApi(() => api.modelScores(modelId), [modelId]);
+  return (
+    <Async state={scores} what="the score distribution">
+      {(d) =>
+        d.episodes === 0 ? (
+          <p className="empty">No stored episodes, so no score distribution yet.</p>
+        ) : (
+          <>
+            <h3>Score distribution</h3>
+            <p className="muted">{d.notice}</p>
+            <BarChart
+              label={`Score distribution for model ${modelId}`}
+              data={d.bins.map((b) => ({
+                key: `${formatNumber(b.lower, 2)} to ${formatNumber(b.upper, 2)} x threshold`,
+                count: b.count,
+              }))}
+            />
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>{d.period === "week" ? "Week" : "Month"}</th>
+                  <th className="num">Episodes</th>
+                  <th className="num">Median score / threshold</th>
+                  <th className="num">Highest</th>
+                </tr>
+              </thead>
+              <tbody>
+                {d.by_period.map((p) => (
+                  <tr key={p.period}>
+                    <td>{p.period}</td>
+                    <td className="num">{formatNumber(p.episodes)}</td>
+                    <td className="num">{formatNumber(p.median_ratio, 2)}</td>
+                    <td className="num">{formatNumber(p.max_ratio, 2)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        )
+      }
+    </Async>
+  );
+}
+
 function ModelCard({ model }: { model: ModelVersion }) {
   return (
     <article className="card">
@@ -55,6 +101,7 @@ function ModelCard({ model }: { model: ModelVersion }) {
         {formatNumber(model.predictions)} anomaly episodes stored.
       </p>
       <MetricsBlock metrics={model.metrics_json} />
+      <ScoreBlock modelId={model.id} />
       {model.limitations && (
         <p>
           <strong>Limitations:</strong> {model.limitations}
@@ -70,7 +117,8 @@ export default function ModelsPage() {
     <>
       <h1>Model intelligence</h1>
       <p className="lead">
-        Every model version with its frozen threshold, its evaluation as event counts and its
+        Every model version with its frozen threshold, its evaluation as event counts, how its
+        scores are spread and its
         limitations. Scores are anomaly indicators, not safety decisions.
       </p>
       <Async state={models} what="models">

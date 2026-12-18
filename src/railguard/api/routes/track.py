@@ -4,7 +4,7 @@ from fastapi import APIRouter, Query
 
 from railguard.api import repositories as repo
 from railguard.api.deps import SessionDep
-from railguard.api.schemas import Page, TrackAnomalyOut, TrackSummaryOut
+from railguard.api.schemas import Page, TrackAnomalyOut, TrackSegmentOut, TrackSummaryOut
 
 router = APIRouter(prefix="/track", tags=["track"])
 NOTICE = "Unlabelled data: an anomaly is an unusual vibration pattern, not an inspected defect."
@@ -32,3 +32,10 @@ def anomalies(
 @router.get("/summary", response_model=TrackSummaryOut)
 def summary(session: SessionDep) -> TrackSummaryOut:
     return TrackSummaryOut(**repo.track_summary(session), notice=NOTICE)
+
+
+@router.get("/segments", response_model=list[TrackSegmentOut])
+def segments(session: SessionDep, route_id: str | None = None) -> list[TrackSegmentOut]:
+    """Route segments (1 km chainage bands) that hold anomalies. A segment groups anomalies by
+    place; it is not an inspection result."""
+    return [TrackSegmentOut(**row) for row in repo.track_segments(session, route_id)]

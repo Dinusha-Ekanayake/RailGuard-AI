@@ -64,6 +64,9 @@ def collect(seed: int = 3) -> dict[str, Any]:
         ):
             out[path] = get(path)
         out["/track/anomalies"] = get("/track/anomalies", limit=200)
+        out["/track/segments"] = get("/track/segments")
+        for model in out["/models"]:
+            out[f"/models/{model['id']}/scores"] = get(f"/models/{model['id']}/scores")
         out["/alerts"] = get("/alerts", status="open", limit=25)
 
         equipment = out["/equipment"][0]

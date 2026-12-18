@@ -29,6 +29,7 @@ from railguard.api.db.models import (
     ModelVersion,
     SensorReading,
     TrackAnomaly,
+    TrackSegment,
 )
 from railguard.api.services.simulator import ScenarioLibrary, run_and_store
 from railguard.evaluation.alerts import alert_episodes
@@ -52,6 +53,9 @@ LIMITATION_EQUIPMENT = (
     "Unsupervised score with a threshold frozen on validation data. An anomaly is a "
     "deviation from normal behaviour, not a diagnosed fault. Four leak reports only."
 )
+SEGMENT_LENGTH_M = 1000.0
+TRACK_ROUTE = "madrid-barcelona-test"
+DEMO_ROUTE = "demo-route"
 LIMITATION_TRACK = (
     "Unlabelled data: an anomaly is an unusual vibration pattern, not an inspected track "
     "defect. Location comes from GPS with a stated confidence."
@@ -337,6 +341,7 @@ def ingest_track(
             )
             session.add(anomaly)
             session.flush()
+            assign_segment(session, anomaly, TRACK_ROUTE)
             session.add(track_alert(anomaly, REAL))
         report.add("track_anomalies", len(episodes))
 
@@ -347,6 +352,52 @@ def _float(value: Any) -> float | None:
     except (TypeError, ValueError):
         return None
     return None if np.isnan(number) else number
+
+
+def segment_key(chainage_m: float, length_m: float = SEGMENT_LENGTH_M) -> str:
+    """Key of the chainage band that holds ``chainage_m``: ``km-0042`` for 42,000-42,999 m."""
+    if not np.isfinite(chainage_m) or chainage_m < 0:
+        raise ValueError(f"chainage must be a finite, non-negative distance, got {chainage_m}")
+    return f"km-{int(chainage_m // length_m):04d}"
+
+
+def assign_segment(
+    session: Session,
+    anomaly: TrackAnomaly,
+    route_id: str,
+    length_m: float = SEGMENT_LENGTH_M,
+) -> TrackSegment | None:
+    """Link the anomaly to its route segment, creating the segment on first use.
+
+    The segment's position is the first located anomaly seen in it, stored with the note
+    that it is a sample point, not a surveyed geometry.
+    """
+    if anomaly.chainage_m is None or anomaly.chainage_m < 0:
+        return None
+    key = segment_key(anomaly.chainage_m, length_m)
+    segment = session.scalar(
+        select(TrackSegment).where(
+            TrackSegment.route_id == route_id, TrackSegment.segment_key == key
+        )
+    )
+    if segment is None:
+        start = (anomaly.chainage_m // length_m) * length_m
+        segment = TrackSegment(
+            route_id=route_id,
+            segment_key=key,
+            start_chainage_m=start,
+            end_chainage_m=start + length_m,
+            data_label=anomaly.data_label,
+        )
+        session.add(segment)
+    if segment.lat is None and anomaly.lat is not None and anomaly.lon is not None:
+        segment.lat, segment.lon = anomaly.lat, anomaly.lon
+        segment.location_note = (
+            f"GPS of an anomaly in this band ({anomaly.location_confidence} confidence)"
+        )
+    session.flush()
+    anomaly.segment_id = segment.id
+    return segment
 
 
 def track_alert(anomaly: TrackAnomaly, label: str) -> Alert:
@@ -573,6 +624,7 @@ def seed_demo(session: Session, report: IngestReport, seed: int = 7) -> None:
         )
         session.add(anomaly)
         session.flush()
+        assign_segment(session, anomaly, DEMO_ROUTE)
         session.add(track_alert(anomaly, SYNTHETIC))
         report.add("track_anomalies", 1)
     types = [
