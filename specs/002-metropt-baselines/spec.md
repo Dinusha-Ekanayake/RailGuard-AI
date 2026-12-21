@@ -1,6 +1,6 @@
 # Spec 002: MetroPT-3 equipment anomaly baselines (E0, E1)
 
-- **Status:** Approved (2026-11-02)
+- **Status:** Implemented (2026-11-03, PR #3)
 - **Master doc refs:** §6.2, §7.1 (E0, E1), §7.6, §11.1, §14 (Phase 2), §16.1
 - **Branch:** `feature/002-metropt-baselines`
 - **Depends on:** spec 001 (loader, segments, labels), ADR-0002 (windows and gap policy)
@@ -54,12 +54,12 @@ Phase 2's exit criterion is "a reproducible experiment with false-alert and even
 - REQ-002-07: All user-facing text uses "anomaly detected" / "alert". Nothing says "failure predicted", "defect confirmed" or "healthy".
 
 ## Acceptance criteria
-- [ ] AC-01: `pytest -m "not slow"` passes with ≥ 80% coverage on new modules, using synthetic fixtures.
-- [ ] AC-02: A future-leakage test (REQ-002-01) and a gap-boundary test (REQ-002-02) pass.
-- [ ] AC-03: Metric tests cover an alert exactly at `start − horizon`, an alert just before it, an alert after `end`, merged episodes, and zero alerts.
-- [ ] AC-04: A `slow` test runs E0 and E1 end to end on the real CSV and produces metrics JSON for validation and test.
-- [ ] AC-05: The experiment card reports, for E0 and E1 on validation and test: events detected (of 2), lead time per event, alerts outside windows per operating hour, and the chosen threshold, with limitations stated (4 events, approximate windows, upper-bound false-alert rate).
-- [ ] AC-06: Ruff, mypy (strict) and CI are green.
+- [x] AC-01: `pytest -m "not slow"` passes with ≥ 80% coverage on new modules, using synthetic fixtures.
+- [x] AC-02: A future-leakage test (REQ-002-01) and a gap-boundary test (REQ-002-02) pass.
+- [x] AC-03: Metric tests cover an alert exactly at `start − horizon`, an alert just before it, an alert after `end`, merged episodes, and zero alerts.
+- [x] AC-04: A `slow` test runs E0 and E1 end to end on the real CSV and produces metrics JSON for validation and test.
+- [x] AC-05: The experiment card reports, for E0 and E1 on validation and test: events detected (of 2), lead time per event, alerts outside windows per operating hour, and the chosen threshold, with limitations stated (4 events, approximate windows, upper-bound false-alert rate).
+- [x] AC-06: Ruff, mypy (strict) and CI are green.
 
 ## Data caveats & safety boundary
 - With 2 validation and 2 test events, every recall figure is one of 0%, 50% or 100%. Results are reported as counts ("1 of 2"), never as a percentage alone, and are not evidence of a working detector.

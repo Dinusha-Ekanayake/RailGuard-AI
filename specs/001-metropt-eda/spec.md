@@ -47,13 +47,13 @@ Every later equipment experiment (Phase 2 baselines, failure-risk work, a possib
 - REQ-001-07: Nothing in `datasets/raw/` is modified.
 
 ## Acceptance criteria
-- [ ] AC-01: `pytest -m "not slow"` passes with ≥ 80% coverage on new modules, using small synthetic fixtures (CI has no raw data).
-- [ ] AC-02: A `slow` test runs the loader and validation on the real CSV and matches the profile above (1,516,948 rows, 0 nulls).
-- [ ] AC-03: Tests cover label assignment at the boundaries: exact window start and end, overlapping horizons, and timestamps outside every window.
-- [ ] AC-04: Tests cover gap segmentation for a gap exactly at the threshold, one just above it, and an empty input.
-- [ ] AC-05: The notebook runs top to bottom from a clean kernel and shows all 4 event windows.
-- [ ] AC-06: The dataset card states the 10 s sampling finding, the PDF inconsistencies, the label semantics and the prohibited claims.
-- [ ] AC-07: ADR-0002 is accepted. Ruff, mypy (strict) and CI are green.
+- [x] AC-01: `pytest -m "not slow"` passes with ≥ 80% coverage on new modules, using small synthetic fixtures (CI has no raw data).
+- [x] AC-02: A `slow` test runs the loader and validation on the real CSV and matches the profile above (1,516,948 rows, 0 nulls).
+- [x] AC-03: Tests cover label assignment at the boundaries: exact window start and end, overlapping horizons, and timestamps outside every window.
+- [x] AC-04: Tests cover gap segmentation for a gap exactly at the threshold, one just above it, and an empty input.
+- [x] AC-05: The notebook runs top to bottom from a clean kernel and shows all 4 event windows.
+- [x] AC-06: The dataset card states the 10 s sampling finding, the PDF inconsistencies, the label semantics and the prohibited claims.
+- [x] AC-07: ADR-0002 is accepted. Ruff, mypy (strict) and CI are green.
 
 ## Data caveats & safety boundary
 - Rows outside the reported windows are **unlabelled**, not healthy.

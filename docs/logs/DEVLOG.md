@@ -2,6 +2,13 @@
 
 Newest entry at the top. Each entry records what was done, the decisions made and what comes next.
 
+## 2026-12-21: Workflow check and spec close-out
+**Done**
+- Checked every GitHub Actions run on all branches: all 37 runs of the CI workflow passed, and the repository has no scheduled or Dependabot jobs, so nothing here was sending failure notices.
+- Specs 001 and 002 were implemented and merged in November (PR #2, PR #3) but their acceptance criteria were never ticked. Ticked them against the tests, the EXP-002 outputs and the card approved on 2026-11-03, and marked spec 002 Implemented.
+
+**Next:** run EXP-003, the FRA analysis and notebooks 02 and 03 on the full files (the raw files stay on the owner's machine); create the `v1.0.0` and `v1.1.0` tags.
+
 ## 2026-12-18: Documentation review
 **Done**
 - Checked every README and guide against the current code and filled the gaps: setup, architecture, usage, configuration, testing, deployment and troubleshooting.
