@@ -3,6 +3,9 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: SemVer, with milestone tags on `main`.
 
 ## [Unreleased]
+### Added
+- Playwright end-to-end tests (`npm run e2e` in `frontend/`) that click through every dashboard page, the alert actions, the evidence links and the simulator replay against the real API on demo data.
+
 ### Documentation
 - New guides: documentation index (`docs/README.md`), command reference (`docs/cli.md`), configuration reference, testing guide and troubleshooting guide.
 - Rewrote the project README with setup for macOS, Linux and Windows, a repository layout and a documentation map.

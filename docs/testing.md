@@ -62,6 +62,25 @@ Tests live in `tests/` and use synthetic data builders, so each test controls ex
 
 The recorded responses come from the real API on demo data (`fixtures/api.json`). After changing an API response, run `python -m scripts.export_api_fixtures` and commit the file. `tests/test_api_fixtures.py` regenerates the recording in memory and fails if the committed copy differs, so the dashboard can never be tested against an outdated API.
 
+## End-to-end browser tests
+
+`frontend/e2e/dashboard.spec.ts` drives the real dashboard in Chromium with [Playwright](https://playwright.dev). It seeds a throwaway SQLite database with demo data, starts the API on port 8100 and the production dashboard on port 3100, and then checks that:
+
+- all seven pages load their data with no error box and no browser errors, and the navigation reaches each one;
+- the equipment signal switch, the track confidence filter and the incident state filter call the API and redraw;
+- an alert can be acknowledged and then resolved, and the severity filter works;
+- every kind of evidence link (equipment, track, simulator) opens its page;
+- the simulator replays a stored run (play, pause, scrub to the end) and starts a new run.
+
+Run it from `frontend/` (macOS or Linux; on Windows use WSL or Git Bash, because the start command uses `cp`):
+
+```bash
+npx playwright install chromium     # once
+npm run e2e                         # uses ../.venv; set PYTHON to use another interpreter
+```
+
+Failures keep a trace and a screenshot in `frontend/test-results/`; open a trace with `npx playwright show-trace <file>`. These tests are not part of CI yet.
+
 ## Continuous integration
 
 `.github/workflows/ci.yml` runs on every push to `main` and `dev` and on every pull request.
