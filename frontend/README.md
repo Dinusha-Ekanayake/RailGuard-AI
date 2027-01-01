@@ -37,6 +37,7 @@ The API must list the dashboard's origin in `RAILGUARD_CORS_ORIGINS` (default `h
 | `npm run typecheck` | `tsc --noEmit` in strict mode |
 | `npm test` | Vitest with Testing Library in jsdom |
 | `npm run check` | type check, then tests |
+| `npm run e2e` | Playwright click-through of every page against the real API on demo data (see the [testing guide](../docs/testing.md#end-to-end-browser-tests)) |
 
 ## Project structure
 
@@ -56,6 +57,7 @@ frontend/
 │   ├── format.ts, scale.ts number, date and label formatting; chart scales
 │   └── track.ts            track segment helpers
 ├── src/__tests__/          Vitest tests and the recorded API fixtures
+├── e2e/                    Playwright end-to-end tests (playwright.config.ts starts the servers)
 ├── Dockerfile              three-stage build, runs as the node user
 └── .env.example
 ```

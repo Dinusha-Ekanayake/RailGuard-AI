@@ -55,3 +55,8 @@ next-env.d.ts
 *.tsbuildinfo
 mlartifacts/
 mlflow.db
+
+# Playwright end-to-end runs
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/

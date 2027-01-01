@@ -100,7 +100,10 @@ jobs:
         run: |
           uv venv .venv
           uv pip install -e ".[dev,mlops]" pip-audit
-          .venv/bin/pip-audit --skip-editable --progress-spinner off
+          # GHSA-rr9w-vmjp-9cg9: Pillow ImageMath divide crash on crafted TIFF files. Pillow
+          # comes in only through matplotlib for saving plots; nothing here opens untrusted
+          # images or uses ImageMath. No fixed release yet; remove once Pillow ships one.
+          .venv/bin/pip-audit --skip-editable --progress-spinner off --ignore-vuln GHSA-rr9w-vmjp-9cg9
       - name: Dashboard runtime packages (npm audit, high and above)
         working-directory: frontend
         run: npm audit --omit=dev --audit-level=high
